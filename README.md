@@ -48,13 +48,13 @@ Sensitive technical findings are handled separately from public research documen
 
 ## ATLAS / OBSCURON
 
-An independently developed, experimental AI-assisted research and verification framework.
+An independently developed, AI-assisted research and verification project focused on software correctness, AI reliability, and mathematical verification.
 
-Its objective is to improve the reliability, efficiency, and evidential quality of investigations across software engineering, artificial intelligence, and mathematical research.
+The project explores new approaches to complex research and engineering challenges, with an emphasis on measurable results and independently verifiable evidence.
 
-Selected results are documented through publicly verifiable upstream contributions and research artifacts.
+Selected research outcomes are documented through public upstream contributions and technical research artifacts.
 
-The internal architecture and methodology are not publicly disclosed. Comparative effectiveness remains a subject of controlled benchmarking.
+Development and evaluation are ongoing.
 
 ## Technical Scope
 
