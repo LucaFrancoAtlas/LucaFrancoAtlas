@@ -12,6 +12,8 @@ Independent software verification, AI reliability, and reproducible failure anal
 
 9 weeks of public research (27 September – 2 December 2026). Of the 9 merged changes, 6 originate from my own reports and 3 are additional contributions to existing reports.
 
+2 security findings reported privately to OpenAI and Gainium (details withheld).
+
 ## Merged upstream changes
 
 | # | Merged change | Report | Contribution | Acknowledgment |
