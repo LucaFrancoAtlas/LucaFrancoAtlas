@@ -9,12 +9,10 @@ Since September 2026: 46 public reports across 23 repositories and 19 project ow
 
 ## Security Research
 
-2 privately reported security findings
+2 responsibly disclosed security findings — both patched.
 
-- OpenAI — Agents SDK
-- Gainium — Application security
-
-Technical details remain confidential.
+- [OpenAI — Agents SDK · Official acknowledgment & release · Dec 1, 2026](https://github.com/openai/openai-agents-js/releases)
+- [Gainium — Application security · Published security advisory · Nov 26, 2026](https://github.com/Gainium/main-app-sh/security/advisories)
 
 ## Strongest Week · Nov 29 – Dec 2, 2026
 
