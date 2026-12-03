@@ -2,11 +2,13 @@
 
 Independent AI Reliability & Software Verification
 
-Agent Reliability · Mutation Testing · Evaluation Correctness · Formal Reasoning
+Agent Reliability · Evaluation Correctness · Software Verification · Formal Reasoning
 
-I investigate a fundamental question: How do we know that a system works — and that its tests would detect a failure if it did not?
+Nuremberg, Germany
 
-My work focuses on reproducible counterexamples, state-machine correctness, independent verification, and failures that conventional tests may overlook.
+I investigate failures that conventional software tests and verification processes may overlook.
+
+My work focuses on establishing reproducible evidence, evaluating system correctness, and identifying discrepancies between expected and observed behavior across complex software systems.
 
 ## Selected upstream contributions
 
@@ -14,71 +16,51 @@ The following investigations contributed to changes merged by upstream project m
 
 | Project | Contribution | Evidence |
 |---|---|---|
-| OpenAI Agents SDK | Demonstrated a gap in cancellation test coverage through mutation testing. | #6270 → Merged #6271 |
-| OpenAI Agents SDK | Identified an ineffective graph assertion and demonstrated its limitations. | #6236 → Merged #6276 |
-| OpenAI Agents SDK | Investigated an inconsistency in approval-state handling and evaluated regression coverage. | #6072 → Merged #6237 |
-| OpenAI Agents SDK | Identified incomplete reporting of parallel input guardrail results. | #5567 → Merged #5634 |
-| Google DeepMind — Formal Conjectures | Identified mathematical counterexamples subsequently formalized in Lean by a project contributor. | #8191 → Merged #8225 |
+| OpenAI Agents SDK | Cancellation test coverage and test effectiveness | #6270 → Merged #6271 |
+| OpenAI Agents SDK | Graph verification and assertion correctness | #6236 → Merged #6276 |
+| OpenAI Agents SDK | Approval-state consistency | #6072 → Merged #6237 |
+| OpenAI Agents SDK | Parallel guardrail result completeness | #5567 → Merged #5634 |
+| Google DeepMind — Formal Conjectures | Mathematical counterexamples subsequently formalized in Lean | #8191 → Merged #8225 |
 
 Additional upstream acknowledgment: OpenAI Agents SDK #6298 — RunState schema consistency.
 
-My contributions consist of investigations, reproducible evidence, regression-test proposals, and verification. The linked upstream changes were implemented and merged by the respective project contributors.
+My contributions include independent investigations, reproducible evidence, regression-test proposals, and verification. Linked upstream changes were implemented and merged by the respective project contributors.
 
-## Research and engineering scope
+## Research & Engineering
 
-| Area | Projects investigated |
+| Research area | Projects investigated |
 |---|---|
-| Agent reliability | OpenAI Agents SDK, Anthropic Claude Agent SDK, crewAI, LangGraph |
+| Agent reliability | OpenAI, Anthropic, crewAI, LangGraph |
 | AI evaluation | OpenAI frontier-evals, Epoch AI, Scale AI |
 | Software correctness | CPython, TypeORM, SymPy |
 | Financial software reliability | CCXT, Gainium, ib_async |
 | Mathematical verification | Google DeepMind Formal Conjectures, computational number theory |
 
-Investigations span state consistency, asynchronous execution, checkpoint recovery, numerical correctness, test adequacy, and formal specifications.
+Research areas include asynchronous systems, state consistency, numerical correctness, evaluation integrity, test effectiveness, and formal reasoning.
 
 Not every investigation results in a confirmed defect or an upstream change.
 
-## OBSCURON / ATLAS
+## Security & Reliability Research
 
-An experimental, AI-assisted verification workflow developed around a simple principle:
+Additional research includes security-sensitive behavior in agent frameworks and financial software.
 
-Evidence before conclusions.
+Sensitive technical findings are handled separately from public research documentation.
 
-```text
-Specification
-      ↓
-Problem reduction
-      ↓
-Independent verification
-      ↓
-Counterexample / negative control
-      ↓
-Reproduction against the original system
-      ↓
-Evidence
-```
+## ATLAS / OBSCURON
 
-The objective is to transform complex verification problems into smaller, independently checkable cases without losing the properties that matter.
+An independently developed, experimental AI-assisted research and verification framework.
 
-Core principles:
+Its objective is to improve the reliability, efficiency, and evidential quality of investigations across software engineering, artificial intelligence, and mathematical research.
 
-- Preserve the original specification.
-- Distinguish confirmed results from unresolved hypotheses.
-- Challenge successful tests with negative controls.
-- Verify conclusions against the original implementation.
-- Record negative results and limitations.
+Selected results are documented through publicly verifiable upstream contributions and research artifacts.
 
-The workflow is under active development. Its comparative effectiveness remains a subject of controlled benchmarking.
+The internal architecture and methodology are not publicly disclosed. Comparative effectiveness remains a subject of controlled benchmarking.
 
-## How I work
+## Technical Scope
 
-I combine AI-assisted implementation with explicit verification criteria, reproducible experiments, alternative reference models, and critical review.
+Python · TypeScript · pytest · Mutation Testing · Lean 4 · AI Evaluation · Software Verification
 
-Tools and environments: Python, TypeScript, pytest, deterministic test harnesses, mutation testing, and Lean 4.
-
-My focus is not simply producing code, but establishing what the available evidence actually proves.
-
-## Open to opportunities
+## Open to Opportunities
 
 Career changer seeking junior opportunities in:
 
@@ -87,8 +69,10 @@ Career changer seeking junior opportunities in:
 - Test Engineering
 - AI-assisted Research Engineering
 
-Open to part-time and remote opportunities.
+Based in Nuremberg, Germany. Open to part-time and remote opportunities.
 
 ---
+
+Evidence before conclusions.
 
 Make failures reproducible. Make evidence independently checkable.
