@@ -1,12 +1,13 @@
 # Luca Franco
 
 Independent AI Reliability & Software Verification  
-Nuremberg, Germany
+Nuremberg, Germany · Active since late September 2026
 
 I find failures that passing tests miss. My work focuses on reproducible failure analysis, adversarial testing, AI evaluation and mathematical verification.
 
 ## Security Research
 
+- [OpenAI — Agents SDK for JavaScript · AI security disclosure, fixed in release 0.23.1 · publicly acknowledged by OpenAI under “Special thanks” · Dec 1, 2026](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1)
 - [Gainium — Restricted API key could change global variables used by other bots · Published advisory GHSA-p9v5-x3f5-cv3f, credited as reporter · patched in 1.134.13 · Nov 26, 2026](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f)
 
 ## Strongest Week · Nov 29 – Dec 2, 2026
