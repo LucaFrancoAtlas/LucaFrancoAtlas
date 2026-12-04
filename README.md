@@ -1,61 +1,25 @@
 # Luca Franco
 
-Independent AI Reliability & Software Verification  
-Nuremberg, Germany · Active since late September 2026
+**Independent AI Reliability & Software Verification**
 
-I find failures that passing tests miss. My work focuses on reproducible failure analysis, adversarial testing, AI evaluation and mathematical verification.
+Research since **September 27, 2026**.
 
-## Security Research
+I investigate software failures through reproducible tests, minimal counterexamples and AI-assisted verification.
 
-- [OpenAI — Agents SDK for JavaScript · AI security disclosure, fixed in release 0.23.1 · publicly acknowledged by OpenAI under “Special thanks” · Dec 1, 2026](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1)
-- [Gainium — Restricted API key could change global variables used by other bots · Published advisory GHSA-p9v5-x3f5-cv3f, credited as reporter · patched in 1.134.13 · Nov 26, 2026](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f)
+## Five selected findings
 
-## Strongest Week · Nov 29 – Dec 2, 2026
-
-6 OpenAI upstream merges + 1 Google DeepMind upstream merge supported by my reports, reproductions or fix reviews in four days.
-
-| Project | My part | Merged change |
+| Project | Finding | Verified outcome |
 | --- | --- | --- |
-| OpenAI | Report [#6270](https://github.com/openai/openai-agents-python/issues/6270) — credited in the commit | [#6271](https://github.com/openai/openai-agents-python/pull/6271) — Cancellation test reliability |
-| OpenAI | Report [#6236](https://github.com/openai/openai-agents-python/issues/6236) | [#6276](https://github.com/openai/openai-agents-python/pull/6276) — Ineffective test assertion |
-| OpenAI | Report [#6072](https://github.com/openai/openai-agents-python/issues/6072) | [#6237](https://github.com/openai/openai-agents-python/pull/6237) — Explicit rejections preserved |
-| OpenAI | Report [#6314](https://github.com/openai/openai-agents-python/issues/6314) | [#6323](https://github.com/openai/openai-agents-python/pull/6323) — Parallel token attribution |
-| OpenAI | Reproduction / fix review | [#6258](https://github.com/openai/openai-agents-python/pull/6258) — Response state handling |
-| OpenAI | Reproduction / fix review | [#6288](https://github.com/openai/openai-agents-python/pull/6288) — Session history consistency |
-| Google DeepMind | Report [#8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) — counterexamples n = 14 and n = 286 | [#8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) — Conjecture marked as disproved in Lean 4 |
+| OpenAI | Agent SDK approval-state reliability | [Public acknowledgment and fix in v0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1) |
+| Google DeepMind | Counterexamples to OEIS A238281, at n = 14 and n = 286 | [Lean 4 correction merged](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
+| Gainium | Incorrect funding reservation handling | [Confirmed and fixed in v1.123.3](https://github.com/Gainium/main-app-sh/issues/19#issuecomment-6502248783) |
+| CCXT | Incorrect order-book updates | [Independently reproduced](https://github.com/ccxt/ccxt/issues/31033#issuecomment-6477598775) · [Fix merged](https://github.com/ccxt/ccxt/pull/31145) |
+| ib_async | Incorrect order state transitions | [Maintainer confirmed fixes for v3.0](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7181880422) |
 
-Project contributors authored and merged the patches; my part was the report, the reproduction and, where noted, a proposed regression test.
+## Projects with documented external feedback
 
-Earlier OpenAI fix: [report #5567](https://github.com/openai/openai-agents-python/issues/5567) → [merged #5634](https://github.com/openai/openai-agents-python/pull/5634) · Nov 9, 2026.
+**Confirmed or corrected:** OpenAI · Google DeepMind · Gainium · CCXT · ib_async · [LangGraph](https://github.com/langchain-ai/langgraph/issues/9546#issuecomment-6694053005) · [crewAI](https://github.com/crewAIInc/crewAI/issues/9839#issuecomment-7194030784).
 
-## Selected results outside OpenAI
+**Technical discussion, not a confirmed fix:** [Anthropic](https://github.com/anthropics/claude-agent-sdk-python/issues/1554#issuecomment-6978438212) · [CPython](https://github.com/python/cpython/issues/162757#issuecomment-7310693421).
 
-| Project | Finding | Documented outcome |
-| --- | --- | --- |
-| Gainium | Security disclosure | [Published security advisory](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) — credited reporter; patched in 1.134.13 |
-| Google DeepMind | Mathematical counterexamples to an OEIS conjecture | [Report #8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) · [Lean 4 disproof merged #8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
-| CCXT | Incorrect order and order-book data | [Report #31078](https://github.com/ccxt/ccxt/issues/31078) → [merged #31138](https://github.com/ccxt/ccxt/pull/31138) (Nov 7) · [Report #31033](https://github.com/ccxt/ccxt/issues/31033) → [merged #31145](https://github.com/ccxt/ccxt/pull/31145) (Nov 15, 2026) |
-
-## Where I have reported findings
-
-Public reports across AI, mathematics, software and financial infrastructure (September–December 2026). Reported findings are not necessarily confirmed or fixed.
-
-**AI systems & infrastructure:** [OpenAI Agents Python](https://github.com/openai/openai-agents-python/issues/5567) · [OpenAI Agents JS](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1) (security acknowledgment) · [Anthropic](https://github.com/anthropics/claude-agent-sdk-python/issues/1554) · [crewAI](https://github.com/crewAIInc/crewAI/issues/9840) · [LangGraph](https://github.com/langchain-ai/langgraph/issues/9546) · [OpenActionRecord](https://github.com/openactionrecord/oar/issues/7) · [Agent MCP Gateway](https://github.com/roddutra/agent-mcp-gateway/issues/4) · [Kisyntra](https://github.com/Kisyntra/Agent_Sudo/issues/125)
-
-**AI evaluation & mathematics:** [OpenAI frontier-evals](https://github.com/openai/frontier-evals/issues/185) · [OpenAI hallucinations research](https://github.com/openai/hallucinations-paper-experiments/issues/2) · [Google DeepMind](https://github.com/google-deepmind/formal-conjectures/issues/8191) · [Epoch AI](https://github.com/epoch-research/LeanOpenProblems-results/issues/1) · [Scale AI](https://github.com/scaleapi/SWE-bench_Pro-os/issues/135) · [SymPy](https://github.com/sympy/sympy/issues/31341) · [gr-mk](https://github.com/gr-mk/covering-minimum-modulus-44/issues/1)
-
-**Software & financial infrastructure:** [CPython](https://github.com/python/cpython/issues/162757) · [TypeORM](https://github.com/typeorm/typeorm/issues/13134) · [CCXT](https://github.com/ccxt/ccxt/issues/31078) · [Gainium](https://github.com/Gainium/main-app-sh/issues/19) ([exchange connector](https://github.com/Gainium/exchange-connector-sh/issues/7), [WebSocket connector](https://github.com/Gainium/websocket-connector-sh/issues/9)) · [ib_async](https://github.com/ib-api-reloaded/ib_async/issues/258) · [GMGN](https://github.com/GMGNAI/gmgn-skills/issues/237) · [engineerinvestor](https://github.com/engineerinvestor/systematic-trend-following-with-managed-futures/issues/1)
-
-[All public GitHub reports](https://github.com/issues?q=author%3ALucaFrancoAtlas+is%3Aissue)
-
-[Complete research record (earlier version of this page, section "Full portfolio")](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/blob/5b5bdee2f7cb2926e0e32bdcdf141fdc5a081304/README.md)
-
-## About Me
-
-Independent, self-directed researcher focused on finding hidden failure modes, building minimal counterexamples and producing verifiable evidence.
-
-Open to part-time roles in AI reliability, software verification, AI evaluation, security and research engineering.
-
-Nuremberg · Hybrid · Remote
-
-Earlier upstream acknowledgments appear under my former GitHub handle, `lucafranco1994pot-cloud`.
+I report and reproduce findings; upstream patches are credited to their respective authors. Open reports without substantive external feedback are not included.
