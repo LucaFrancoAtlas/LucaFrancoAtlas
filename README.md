@@ -16,6 +16,10 @@ A replacement regression test detected the mutation and was merged upstream.
 
 [Research & reproduction](https://github.com/openai/openai-agents-python/issues/6270) · [Merged regression test](https://github.com/openai/openai-agents-python/pull/6271)
 
+## Responsible security disclosure
+
+**OpenAI Agents SDK (JavaScript):** Security disclosure publicly acknowledged by OpenAI and addressed in v0.23.1. [Official release notes](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1).
+
 ## Five selected findings
 
 | Project | Finding | Verified outcome |
