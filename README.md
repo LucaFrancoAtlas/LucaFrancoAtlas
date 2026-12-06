@@ -1,46 +1,89 @@
 # Luca Franco
 
-**Independent Software Reliability & Verification Researcher**
+**Software Quality Assurance | Test Reliability | AI-Assisted Verification**
 
-Finding failures that existing tests and verification methods miss.
-
-Independent research since September 2026 ([first documented report](https://github.com/GMGNAI/gmgn-skills/issues/236)).
-
-## Featured research
-
-### When passing tests fail to detect broken behavior
-
-I demonstrated that all 25 existing cancellation tests in the OpenAI Agents SDK still passed after an intentional regression. The suite failed to detect the loss of buffered events — a gap in its ability to verify the behavior it was designed to protect.
-
-A replacement regression test detected the mutation and was merged upstream.
-
-[Research & reproduction](https://github.com/openai/openai-agents-python/issues/6270) · [Merged regression test](https://github.com/openai/openai-agents-python/pull/6271)
+I find failures that passing tests miss.
 
 ## Responsible security disclosure
 
-**OpenAI Agents SDK (JavaScript):** Security disclosure publicly acknowledged by OpenAI and addressed in v0.23.1. [Official release notes](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1).
+- **OpenAI — Agents SDK (JavaScript):** Security disclosure publicly acknowledged by OpenAI and addressed in v0.23.1. [Official release notes and acknowledgment](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1)
+- **Gainium:** Additional security finding reported privately through responsible disclosure. Technical details remain confidential.
 
-## Five selected findings
+## Selected results
 
-| Project | Finding | Verified outcome |
-| --- | --- | --- |
-| OpenAI | Cancellation tests missed an intentionally introduced regression | [Report](https://github.com/openai/openai-agents-python/issues/6270) · [Regression test merged](https://github.com/openai/openai-agents-python/pull/6271) |
-| Google DeepMind | Two counterexamples to a mathematical conjecture, at n = 14 and n = 286 | [Report](https://github.com/google-deepmind/formal-conjectures/issues/8191) · [Lean 4 correction merged](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
-| crewAI | Retry behavior can produce duplicate effects when execution outcomes are unknown | [Report](https://github.com/crewAIInc/crewAI/issues/9799) · [Independent reproduction](https://github.com/crewAIInc/crewAI/issues/9799#issuecomment-7175705907) · [Technical review](https://github.com/crewAIInc/crewAI/issues/9799#issuecomment-7197907040) · Open as of Dec 2026 |
-| ib_async | Incorrect order state transitions under API error conditions | [Report](https://github.com/ib-api-reloaded/ib_async/issues/259) · [Maintainer-confirmed corrections](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7195794796) |
-| Gainium | Incorrect accounting of order executions during cancellation | [Report](https://github.com/Gainium/exchange-connector-sh/issues/7) · [Confirmed and fixed in v1.27.22](https://github.com/Gainium/exchange-connector-sh/issues/7#issuecomment-6486327493) |
+### OpenAI — When 25 passing tests were not enough
 
-**Research archive:** [Original reports](https://github.com/issues?q=is%3Aissue+author%3ALucaFrancoAtlas) · [Additional investigations and technical discussions](https://github.com/issues?q=is%3Aissue+commenter%3ALucaFrancoAtlas+-author%3ALucaFrancoAtlas)
+Identified a test coverage gap: all 25 existing cancellation tests passed despite an intentionally introduced regression. A replacement regression test was independently validated and merged upstream.
 
-Beyond the five selected findings, independent reproductions are documented at [LangGraph](https://github.com/langchain-ai/langgraph/issues/9546#issuecomment-6694053005) and [CCXT](https://github.com/ccxt/ccxt/issues/31033#issuecomment-6477598775). Further technical discussions, not confirmed fixes: [Anthropic](https://github.com/anthropics/claude-agent-sdk-python/issues/1554#issuecomment-6978438212) and [CPython](https://github.com/python/cpython/issues/162757#issuecomment-7310693421).
+[Original report #6270](https://github.com/openai/openai-agents-python/issues/6270) · [Merged correction #6271](https://github.com/openai/openai-agents-python/pull/6271)
+
+### OpenAI — An assertion that always passed
+
+Identified an ineffective test assertion and demonstrated the difference between the original and corrected test using a controlled mutation.
+
+[Original report #6236](https://github.com/openai/openai-agents-python/issues/6236) · [Merged correction #6276](https://github.com/openai/openai-agents-python/pull/6276)
+
+### OpenAI — Incomplete execution results
+
+Reproduced missing guardrail results under specific execution conditions. The issue was subsequently fixed upstream.
+
+[Original report #5567](https://github.com/openai/openai-agents-python/issues/5567) · [Merged correction #5634](https://github.com/openai/openai-agents-python/pull/5634)
+
+### Google DeepMind — Mathematical counterexamples
+
+Identified two counterexamples to a mathematical conjecture. A formal disproof was subsequently merged into the project.
+
+[Original report #8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) · [Merged correction #8225](https://github.com/google-deepmind/formal-conjectures/pull/8225)
+
+### TypeORM — Timezone-dependent date error
+
+Identified incorrect date retrieval under specific PostgreSQL and timezone configurations through comparative testing.
+
+[Original report #13134 — open issue](https://github.com/typeorm/typeorm/issues/13134)
 
 ## How I work
 
-- Reduce complex failures to reproducible cases.
-- Challenge assumptions through counterexamples and mutation testing.
-- Compare expected and actual behavior using executable evidence.
-- Evaluate corrections through regression tests and independent review.
+- Exploratory testing and complex failure analysis
+- Mutation testing and regression test evaluation
+- Reproducible counterexamples
+- Expected-versus-actual behavior analysis
+- Independent evidence validation and technical reporting
 
-My work combines AI-assisted investigation, software testing and formal reasoning.
+I develop ATLAS, an AI-assisted research and verification workflow. My focus is on investigation strategy, test design, counterexamples and evidence validation, using AI to support technical implementation.
 
-Research, reproduction and validation are my contributions. Upstream patches and formal proofs are credited to their respective authors.
+Upstream patches and formal proofs are credited to their respective authors.
+
+## Currently looking for
+
+A part-time opportunity in software quality assurance in Nuremberg or remotely.
+
+I want to contribute my analytical strengths while developing professional test automation skills within an experienced team.
+
+Open to practical assessment tasks.
+
+## Complete research archive
+
+**50 public reports across 24 external repositories as of December 6, 2026**, alongside additional technical contributions and responsible security disclosures. Independent open-source research since September 2026.
+
+### Projects investigated
+
+**AI systems and agent frameworks**
+
+OpenAI Agents SDK (Python and JavaScript), OpenAI Frontier Evals, OpenAI Hallucinations Paper Experiments, Anthropic Python SDK, Anthropic Claude Agent SDK, LangGraph, crewAI, Open Action Record, Agent MCP Gateway, Agent Sudo.
+
+**Software and mathematical verification**
+
+CPython, TypeORM, SymPy, Google DeepMind Formal Conjectures, Epoch AI LeanOpenProblems, SWE-bench Pro, Covering Minimum Modulus research.
+
+**Financial software reliability**
+
+CCXT, ib_async, Gainium Main App, Gainium Exchange Connector, Gainium WebSocket Connector, GMGN Skills, Systematic Trend Following with Managed Futures.
+
+These investigations include confirmed findings, merged corrections, open reports and research contributions. Not every report represents a confirmed defect. The JavaScript security disclosure is additional to the 24 repositories counted in the public issue search.
+
+### All findings and contributions
+
+- [All my public GitHub reports](https://github.com/issues?q=is%3Aissue+author%3ALucaFrancoAtlas)
+- [Reports closed as completed](https://github.com/issues?q=is%3Aissue+author%3ALucaFrancoAtlas+is%3Aclosed+reason%3Acompleted)
+- [Open investigations](https://github.com/issues?q=is%3Aissue+author%3ALucaFrancoAtlas+is%3Aopen)
+- [Additional technical contributions and discussions](https://github.com/issues?q=is%3Aissue+commenter%3ALucaFrancoAtlas+-author%3ALucaFrancoAtlas)
