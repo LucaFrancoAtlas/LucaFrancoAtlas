@@ -7,7 +7,7 @@ Independent research focused on identifying complex software failures, reproduci
 ## Security Research
 
 - **OpenAI Agents SDK (Python & JavaScript):** Responsible disclosure of a security-relevant issue, publicly acknowledged by OpenAI and addressed in both SDKs. [Python v0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) · [JavaScript v0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1)
-- **Gainium:** Private security report submitted for maintainer review.
+- **Gainium:** Multiple security and software reliability findings reported to maintainers, including authorization, risk management and input validation. [Security advisory (GHSA-p9v5-x3f5-cv3f)](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) · [Public contributions and reports](https://github.com/search?q=involves%3ALucaFrancoAtlas&type=issues)
 
 Confidential technical details are intentionally excluded.
 
