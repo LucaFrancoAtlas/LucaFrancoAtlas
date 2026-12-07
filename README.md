@@ -1,89 +1,86 @@
 # Luca Franco
 
-**Software Quality Assurance | Test Reliability | AI-Assisted Verification**
+**AI-Assisted Software Verification | Quality Assurance | AI Research**
 
-I find failures that passing tests miss.
+Independent research focused on identifying complex software failures, reproducing bugs, detecting testing gaps and verifying proposed repairs.
 
-## Responsible security disclosure
+## Security Research
 
-- **OpenAI — Agents SDK (JavaScript):** Security disclosure publicly acknowledged by OpenAI and addressed in v0.23.1. [Official release notes and acknowledgment](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1)
-- **Gainium:** Additional security finding reported privately through responsible disclosure. Technical details remain confidential.
+- **OpenAI Agents SDK (Python & JavaScript):** Responsible disclosure of a security-relevant issue, publicly acknowledged by OpenAI and addressed in both SDKs. [Python v0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) · [JavaScript v0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1)
+- **Gainium:** Private security report submitted for maintainer review.
 
-## Selected results
+Confidential technical details are intentionally excluded.
 
-### OpenAI — When 25 passing tests were not enough
+## Selected Achievements & Recognition
 
-Identified a test coverage gap: all 25 existing cancellation tests passed despite an intentionally introduced regression. A replacement regression test was independently validated and merged upstream.
+### 1. OpenAI — Parallel Execution Reliability
+Identified incorrect attribution during parallel execution. Acknowledged for the reproduction, root-cause analysis and proposed solution.
 
-[Original report #6270](https://github.com/openai/openai-agents-python/issues/6270) · [Merged correction #6271](https://github.com/openai/openai-agents-python/pull/6271)
+[Upstream PR #6323](https://github.com/openai/openai-agents-python/pull/6323)
 
-### OpenAI — An assertion that always passed
+### 2. OpenAI — Approval-State Reliability
+Reported incorrect approval-state handling, resulting in upstream corrections. Publicly acknowledged for the finding.
 
-Identified an ineffective test assertion and demonstrated the difference between the original and corrected test using a controlled mutation.
+[Upstream PR #6298](https://github.com/openai/openai-agents-python/pull/6298)
 
-[Original report #6236](https://github.com/openai/openai-agents-python/issues/6236) · [Merged correction #6276](https://github.com/openai/openai-agents-python/pull/6276)
+### 3. OpenAI — Ineffective Regression Test
+Identified a test assertion that failed to verify its intended behavior. The maintainers corrected the test and acknowledged my contribution.
 
-### OpenAI — Incomplete execution results
+[Upstream PR #6276](https://github.com/openai/openai-agents-python/pull/6276)
 
-Reproduced missing guardrail results under specific execution conditions. The issue was subsequently fixed upstream.
+### 4. OpenAI — Cancellation Testing
+Identified a weakness in cancellation regression testing, leading to improved test coverage and public acknowledgment.
 
-[Original report #5567](https://github.com/openai/openai-agents-python/issues/5567) · [Merged correction #5634](https://github.com/openai/openai-agents-python/pull/5634)
+[Upstream PR #6271](https://github.com/openai/openai-agents-python/pull/6271)
 
-### Google DeepMind — Mathematical counterexamples
+### 5. OpenAI — Guardrail Reporting
+Identified incorrect guardrail result reporting, contributing to an upstream correction and public acknowledgment.
 
-Identified two counterexamples to a mathematical conjecture. A formal disproof was subsequently merged into the project.
+[Upstream PR #5634](https://github.com/openai/openai-agents-python/pull/5634)
 
-[Original report #8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) · [Merged correction #8225](https://github.com/google-deepmind/formal-conjectures/pull/8225)
+## Additional Research
 
-### TypeORM — Timezone-dependent date error
+**Google DeepMind — Formal Conjectures:** Mathematical counterexamples contributing to the correction of a stated conjecture.
 
-Identified incorrect date retrieval under specific PostgreSQL and timezone configurations through comparative testing.
+[Upstream PR #8225](https://github.com/google-deepmind/formal-conjectures/pull/8225)
 
-[Original report #13134 — open issue](https://github.com/typeorm/typeorm/issues/13134)
+## About Me
 
-## How I work
+Developer of **ATLAS**, an AI-assisted verification methodology built around reproducibility, systematic problem reduction and independent evidence.
 
-- Exploratory testing and complex failure analysis
-- Mutation testing and regression test evaluation
-- Reproducible counterexamples
-- Expected-versus-actual behavior analysis
-- Independent evidence validation and technical reporting
+Based in Nuremberg, Germany. Open to professional opportunities and research collaborations.
 
-I develop ATLAS, an AI-assisted research and verification workflow. My focus is on investigation strategy, test design, counterexamples and evidence validation, using AI to support technical implementation.
+## Technical Focus
 
-Upstream patches and formal proofs are credited to their respective authors.
+- Software verification and quality assurance
+- Root-cause and regression analysis
+- AI agent reliability
+- Benchmark correctness
+- Mathematical counterexamples
+- Formal verification with Lean 4
+- Independent repair validation
 
-## Currently looking for
+## Research Across Open-Source Projects
 
-A part-time opportunity in software quality assurance in Nuremberg or remotely.
+OpenAI · Anthropic · Google DeepMind · CPython · SymPy · LangGraph · CrewAI · TypeORM · SWE-bench · LeanOpenProblems · Gainium · CCXT · ib_async and others.
 
-I want to contribute my analytical strengths while developing professional test automation skills within an experienced team.
+## Research in Numbers
 
-Open to practical assessment tasks.
+September 27 – December 7, 2026
 
-## Complete research archive
+| Metric | Total |
+|---|---:|
+| Public issues | 53 |
+| Issues in external projects | 51 |
+| External repositories | 25 |
+| Repository owners | 19 |
+| External issues closed as completed | 22 |
+| Open external issues | 28 |
 
-**50 public reports across 24 external repositories as of December 6, 2026**, alongside additional technical contributions and responsible security disclosures. Independent open-source research since September 2026.
+**[Explore all public findings and contributions](https://github.com/issues?q=is%3Aissue+author%3ALucaFrancoAtlas)**
 
-### Projects investigated
+Research is AI-assisted. Upstream patches are credited to their respective authors. Earlier acknowledgments may appear under my former username, lucafranco1994pot-cloud.
 
-**AI systems and agent frameworks**
+---
 
-OpenAI Agents SDK (Python and JavaScript), OpenAI Frontier Evals, OpenAI Hallucinations Paper Experiments, Anthropic Python SDK, Anthropic Claude Agent SDK, LangGraph, crewAI, Open Action Record, Agent MCP Gateway, Agent Sudo.
-
-**Software and mathematical verification**
-
-CPython, TypeORM, SymPy, Google DeepMind Formal Conjectures, Epoch AI LeanOpenProblems, SWE-bench Pro, Covering Minimum Modulus research.
-
-**Financial software reliability**
-
-CCXT, ib_async, Gainium Main App, Gainium Exchange Connector, Gainium WebSocket Connector, GMGN Skills, Systematic Trend Following with Managed Futures.
-
-These investigations include confirmed findings, merged corrections, open reports and research contributions. Not every report represents a confirmed defect. The JavaScript security disclosure is additional to the 24 repositories counted in the public issue search.
-
-### All findings and contributions
-
-- [All my public GitHub reports](https://github.com/issues?q=is%3Aissue+author%3ALucaFrancoAtlas)
-- [Reports closed as completed](https://github.com/issues?q=is%3Aissue+author%3ALucaFrancoAtlas+is%3Aclosed+reason%3Acompleted)
-- [Open investigations](https://github.com/issues?q=is%3Aissue+author%3ALucaFrancoAtlas+is%3Aopen)
-- [Additional technical contributions and discussions](https://github.com/issues?q=is%3Aissue+commenter%3ALucaFrancoAtlas+-author%3ALucaFrancoAtlas)
+**Evidence over assumptions. Correctness over confidence.**
