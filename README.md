@@ -2,106 +2,34 @@
 
 **Independent AI Reliability & Software Verification Research**
 
-I investigate failures in AI-agent frameworks and complex software systems.
+Minimal reproductions, root-cause analysis and evidence-based verification. Public findings at OpenAI, Google DeepMind and CrewAI.
 
-I build minimal reproductions, trace root causes, test corrective changes and independently check results.
+*Evidence over assumptions. Correctness over confidence.*
 
-**Publicly documented findings across OpenAI Agents SDK and Google DeepMind; seven of the ten selected upstream fixes and test changes below are linked to my findings.**
+Open to research collaborations and opportunities in AI reliability and verification.
 
-**Evidence over assumptions. Correctness over confidence.**
+## Selected Findings
 
-## Selected Research
+| Project | Finding | Evidence |
+| --- | --- | --- |
+| OpenAI | Approval-state integrity | [#6072](https://github.com/openai/openai-agents-python/issues/6072) → [#6237](https://github.com/openai/openai-agents-python/pull/6237) |
+| OpenAI | Parallel usage attribution | [#6314](https://github.com/openai/openai-agents-python/issues/6314) → [#6323](https://github.com/openai/openai-agents-python/pull/6323) |
+| OpenAI | Guardrail result preservation | [#5567](https://github.com/openai/openai-agents-python/issues/5567) → [#5634](https://github.com/openai/openai-agents-python/pull/5634) |
+| OpenAI | SQLite session-history integrity | [#6423](https://github.com/openai/openai-agents-python/issues/6423) → [#6449](https://github.com/openai/openai-agents-python/pull/6449) |
+| Google DeepMind | Mathematical counterexamples (n = 14, 286) | [#8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) → [#8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
+| CrewAI | Retry semantics and side-effect tests | [#9799](https://github.com/crewAIInc/crewAI/issues/9799) (open) |
 
-### OpenAI — Approval-State Integrity
-Found an ordering-dependent approval-state bug: a later sticky approval could erase an earlier call-specific rejection.
+Linked fixes were authored by maintainers; #6449 credits my report and rollback example and adapts MansurPro's patch.
 
-- [Finding #6072](https://github.com/openai/openai-agents-python/issues/6072)
-- [Merged upstream fix #6237](https://github.com/openai/openai-agents-python/pull/6237)
+**Further merged OpenAI contributions:** Tests [#6271](https://github.com/openai/openai-agents-python/pull/6271), [#6276](https://github.com/openai/openai-agents-python/pull/6276) · Supporting analysis [#6258](https://github.com/openai/openai-agents-python/pull/6258), [#6288](https://github.com/openai/openai-agents-python/pull/6288), [#6298](https://github.com/openai/openai-agents-python/pull/6298) · Docs [#6489](https://github.com/openai/openai-agents-python/pull/6489), [#6490](https://github.com/openai/openai-agents-python/pull/6490), [#6516](https://github.com/openai/openai-agents-python/pull/6516).
 
-### OpenAI — Parallel Agent Usage Attribution
-Identified incorrect usage attribution across parallel nested agent/tool spans.
+## Responsible Disclosure
 
-- [Finding #6314](https://github.com/openai/openai-agents-python/issues/6314)
-- [Merged upstream fix #6323](https://github.com/openai/openai-agents-python/pull/6323)
+OpenAI Agents SDK (JS): responsibly disclosed finding acknowledged and addressed in [v0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1). Details limited.
 
-### OpenAI — Input Guardrail Result Preservation
-Found that a completed sibling guardrail result could be omitted from tripwire exception data.
+Separate open session-semantics discussion: [#6567](https://github.com/openai/openai-agents-python/issues/6567) (not a security claim).
 
-- [Finding #5567](https://github.com/openai/openai-agents-python/issues/5567)
-- [Merged upstream fix #5634](https://github.com/openai/openai-agents-python/pull/5634)
+## Independent Research
 
-### OpenAI — Session History Integrity (SQLite)
-Reported a SQLite session-history handling defect affecting compaction rollback.
-
-- [Finding #6423](https://github.com/openai/openai-agents-python/issues/6423)
-- [Merged upstream fix #6449](https://github.com/openai/openai-agents-python/pull/6449) — credits my report and rollback example; the maintainer adapted MansurPro's patch. Automatic compaction and other session backends remain open.
-
-### Google DeepMind — Mathematical Counterexamples
-Reported finite counterexamples at n = 14 and n = 286 to a strengthened mathematical conjecture. The correction was merged upstream.
-
-- [Finding #8191](https://github.com/google-deepmind/formal-conjectures/issues/8191)
-- [Merged correction #8225](https://github.com/google-deepmind/formal-conjectures/pull/8225)
-
-### CrewAI — Retry Semantics and Duplicate Side Effects
-Built reproducible effect-counting tests for retries after timeouts, including partial writes, late writes and unknown outcomes. Reviewers checked the delivered fixtures against the reported cases and provided substantive technical feedback.
-
-- [Finding #9799 and technical discussion](https://github.com/crewAIInc/crewAI/issues/9799)
-
-The issue remains open. This is research evidence, not a claim of a merged fix.
-
-## Security & Responsible Disclosure
-
-- **OpenAI Agents SDK (JavaScript):** A security-related finding was responsibly disclosed, acknowledged by OpenAI and addressed in [Agents SDK v0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1). Further technical details are intentionally limited.
-- **OpenAI Agents SDK (Python):** Separately investigating whether rejected input remains in SDK-managed session history after an input-guardrail tripwire ([#6567](https://github.com/openai/openai-agents-python/issues/6567)). This is a question about intended session semantics, **not a security report or a vulnerability claim**.
-
-Confidential details are excluded. Each finding is described according to its public verification and disclosure status.
-
-## Additional Upstream Contributions
-
-Maintainer-authored OpenAI changes supported by my reports, tests or review:
-
-- Regression tests: [#6271](https://github.com/openai/openai-agents-python/pull/6271) · [#6276](https://github.com/openai/openai-agents-python/pull/6276)
-- Continuation, compaction and schema: [#6258](https://github.com/openai/openai-agents-python/pull/6258) · [#6288](https://github.com/openai/openai-agents-python/pull/6288) · [#6298](https://github.com/openai/openai-agents-python/pull/6298)
-- Credited documentation contributions: [#6489](https://github.com/openai/openai-agents-python/pull/6489) · [#6490](https://github.com/openai/openai-agents-python/pull/6490) · [#6516](https://github.com/openai/openai-agents-python/pull/6516)
-
-## Independent Verification Projects
-
-### ATLAS — Minimal Composable Trace Monitor
-
-[Project, source code and reproducible evidence](research/trace-monitor/README.md)
-
-AI-assisted research prototype for exact, composable verification of bounded temporal contracts.
-
-- **Mathematical result:** derives exact minimum state counts of `8K + 3` for current verdicts and `12K + 5` for composable monitoring within a defined contract family.
-- **Composition:** combines adjacent trace summaries without rereading their source events and supports incremental point updates and interval queries.
-- **Reproducible evidence:** 792,607 ordered state products, 7,571,388 contract evaluations, and 3,963,035 generator-associativity checks across seven thresholds. At K = 64, 773 states support 8,580 contracts.
-
-Written proofs, executable checks and Linux/Windows results. Research prototype; formal Lean verification, external review and general performance superiority remain open.
-
-### Mathematical Verification
-[Repository: a18-6-5-beweis](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)
-
-Computer-assisted result: **A(18,6,5) ≤ 71**.
-
-The repository documents the reduction, exhaustive computational certificates and an independent re-check. Not peer-reviewed; no formal Lean proof.
-
-### ATLAS
-An AI-assisted verification methodology built around reproducible failure isolation, minimal counterexamples, independent repair checks and explicit uncertainty boundaries.
-
-## Technical Focus
-
-- AI-agent reliability and evaluation
-- Software verification and quality engineering
-- Security research and responsible disclosure
-- Root-cause analysis and regression testing
-- Retry, cancellation and session semantics
-- Benchmark and test-suite correctness
-- Mathematical counterexamples
-- Formal verification with Lean 4
-
-## About
-
-Independent researcher and developer of ATLAS.
-
-Open to research collaborations and suitable opportunities in AI reliability, software quality, verification and evaluation.
-
+- **[ATLAS — Minimal Composable Trace Monitor](research/trace-monitor/README.md):** AI-assisted prototype deriving exact minimum state counts for bounded trace contracts: `8K + 3` for current verdicts, `12K + 5` for composable monitoring. At K = 64: 773 states, 8,580 contracts. Written proofs, executable checks and Linux/Windows results; Lean verification and external review open.
+- **[Mathematical Verification](https://github.com/LucaFrancoAtlas/a18-6-5-beweis):** Computer-assisted result $A(18,6,5) \\le 71$, with computational certificates and a documented independent re-check; not peer-reviewed or Lean-verified.
