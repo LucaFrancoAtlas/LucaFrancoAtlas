@@ -1,0 +1,18 @@
+{
+  "status": "PASS_REPORT_ARITHMETIC_AND_SOURCE_BINDING",
+  "windows_counts": {
+    "pair_products": 792607,
+    "distinguishable_pairs": 395530,
+    "all_rule_answers": 7571388
+  },
+  "linux_generator_checks": 3963035,
+  "induction_triples": 524326403,
+  "windows_medians_ms": {
+    "native_rescan_ms": 151.8744,
+    "positions_total_ms": 73.7219,
+    "index_total_ms": 10.4375
+  },
+  "windows_position_factor": 7.063176047904192,
+  "source_hashes": 4,
+  "new_full_performance": "PENDING"
+}
