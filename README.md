@@ -6,6 +6,8 @@ I investigate failures in AI-agent frameworks and complex software systems.
 
 I build minimal reproductions, trace root causes, test corrective changes and independently check results.
 
+**Publicly documented findings across OpenAI Agents SDK and Google DeepMind; six of nine maintainer-authored upstream changes are linked to my findings.**
+
 **Evidence over assumptions. Correctness over confidence.**
 
 ## Selected Research
