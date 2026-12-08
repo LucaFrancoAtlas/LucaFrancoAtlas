@@ -6,7 +6,7 @@ I investigate failures in AI-agent frameworks and complex software systems.
 
 I build minimal reproductions, trace root causes, test corrective changes and independently check results.
 
-**Publicly documented findings across OpenAI Agents SDK and Google DeepMind; six of nine maintainer-authored upstream changes are linked to my findings.**
+**Publicly documented findings across OpenAI Agents SDK and Google DeepMind; seven of the ten selected upstream fixes and test changes below are linked to my findings.**
 
 **Evidence over assumptions. Correctness over confidence.**
 
@@ -29,6 +29,12 @@ Found that a completed sibling guardrail result could be omitted from tripwire e
 
 - [Finding #5567](https://github.com/openai/openai-agents-python/issues/5567)
 - [Merged upstream fix #5634](https://github.com/openai/openai-agents-python/pull/5634)
+
+### OpenAI — Session History Integrity (SQLite)
+Reported a SQLite session-history handling defect affecting compaction rollback.
+
+- [Finding #6423](https://github.com/openai/openai-agents-python/issues/6423)
+- [Merged upstream fix #6449](https://github.com/openai/openai-agents-python/pull/6449) — credits my report and rollback example; the maintainer adapted MansurPro's patch. Automatic compaction and other session backends remain open.
 
 ### Google DeepMind — Mathematical Counterexamples
 Reported finite counterexamples at n = 14 and n = 286 to a strengthened mathematical conjecture. The correction was merged upstream.
@@ -60,6 +66,8 @@ The additional contributions below complement the findings listed above. These u
 - [OpenAI Agents SDK #6288](https://github.com/openai/openai-agents-python/pull/6288) — unmatched tool outputs handled when a compaction wrapper hides the store limit (supporting patch comparison).
 - [OpenAI Agents SDK #6298](https://github.com/openai/openai-agents-python/pull/6298) — consistently write the current RunState schema.
 
+Also credited in three merged OpenAI documentation changes: [#6489](https://github.com/openai/openai-agents-python/pull/6489), [#6490](https://github.com/openai/openai-agents-python/pull/6490) and [#6516](https://github.com/openai/openai-agents-python/pull/6516).
+
 ## Independent Verification Projects
 
 ### ATLAS — Minimal Composable Trace Monitor
@@ -73,13 +81,6 @@ AI-assisted research prototype for exact, composable verification of bounded tem
 - **Reproducible evidence:** 792,607 ordered state products, 7,571,388 contract evaluations, and 3,963,035 generator-associativity checks across seven thresholds. At K = 64, 773 states support 8,580 contracts.
 
 Written proofs, executable checks and Linux/Windows results. Research prototype; formal Lean verification, external review and general performance superiority remain open.
-
-### ATLAS MCP Audit
-[Repository: atlas-mcp-audit](https://github.com/LucaFrancoAtlas/atlas-mcp-audit)
-
-A local MCP retry/idempotency audit that measures actual persisted effects through read-back instead of trusting a model response. The published suite records 12 expected verdicts: 9 PASS, 2 FAIL and 1 INVALID.
-
-The report distinguishes duplicate-effect behaviour from broken server contracts and from cases where no reliable verdict is possible. Its stated limits include local testing, three runs per row and a single fault family.
 
 ### Mathematical Verification
 [Repository: a18-6-5-beweis](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)
