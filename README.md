@@ -52,22 +52,13 @@ Confidential details are excluded. Each finding is described according to its pu
 
 ## Additional Upstream Contributions
 
-Nine maintainer-authored upstream changes are associated with my work: six fixes or corrections linked to my own findings, plus three supporting test, review or follow-up contributions. The maintainers authored and merged the patches; the links below identify the exact changes.
+The additional contributions below complement the findings listed above. These upstream patches were authored and merged by their respective maintainers; my contributions were reproductions, tests, analysis and review evidence.
 
-**OpenAI Agents SDK**
-- [#6237](https://github.com/openai/openai-agents-python/pull/6237) — preserve explicit call-specific rejections.
-- [#6271](https://github.com/openai/openai-agents-python/pull/6271) — strengthened after-turn cancellation test to verify a buffered agent update is preserved; the PR credits my reproducer and proposed regression test.
-- [#6276](https://github.com/openai/openai-agents-python/pull/6276) — added a meaningful assertion that a handoff agent has no direct end edge; the PR credits my assertion and mutation test.
-- [#5634](https://github.com/openai/openai-agents-python/pull/5634) — preserve completed guardrail results.
-- [#6323](https://github.com/openai/openai-agents-python/pull/6323) — correct parallel usage attribution.
-- [#6258](https://github.com/openai/openai-agents-python/pull/6258) — placeholder response IDs excluded from continuation and compaction (supporting patch comparison).
-- [#6288](https://github.com/openai/openai-agents-python/pull/6288) — unmatched tool outputs handled when a compaction wrapper hides the store limit (supporting patch comparison).
-- [#6298](https://github.com/openai/openai-agents-python/pull/6298) — consistently write the current RunState schema.
-
-**Google DeepMind**
-- [#8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) — mark a false strengthened conjecture as disproved.
-
-The upstream patches were authored by their respective maintainers. My contributions were the findings, reproductions, tests, analysis and review evidence.
+- [OpenAI Agents SDK #6271](https://github.com/openai/openai-agents-python/pull/6271) — strengthened after-turn cancellation test to verify a buffered agent update is preserved; the PR credits my reproducer and proposed regression test.
+- [OpenAI Agents SDK #6276](https://github.com/openai/openai-agents-python/pull/6276) — added a meaningful assertion that a handoff agent has no direct end edge; the PR credits my assertion and mutation test.
+- [OpenAI Agents SDK #6258](https://github.com/openai/openai-agents-python/pull/6258) — placeholder response IDs excluded from continuation and compaction (supporting patch comparison).
+- [OpenAI Agents SDK #6288](https://github.com/openai/openai-agents-python/pull/6288) — unmatched tool outputs handled when a compaction wrapper hides the store limit (supporting patch comparison).
+- [OpenAI Agents SDK #6298](https://github.com/openai/openai-agents-python/pull/6298) — consistently write the current RunState schema.
 
 ## Independent Verification Projects
 
@@ -83,28 +74,14 @@ The report distinguishes duplicate-effect behaviour from broken server contracts
 
 Computer-assisted result: **A(18,6,5) ≤ 71**.
 
-The repository documents the reduction, exhaustive computational certificates and independent re-check. Status: computational certificates are included; an independent re-run is documented, but its raw log is pending upload. Not peer-reviewed; no formal Lean proof.
+The repository documents the reduction, exhaustive computational certificates and an independent re-check. Not peer-reviewed; no formal Lean proof.
 
 ### ATLAS
 An AI-assisted verification methodology built around reproducible failure isolation, minimal counterexamples, independent repair checks and explicit uncertainty boundaries.
 
-## Research Activity
+## Research Period
 
-**September 27 – December 8, 2026**  
-GitHub issue-search snapshot checked on December 8, 2026; counts may change as issues are opened or closed.
-
-| Metric | Count |
-|---|---:|
-| Public issues | 56 |
-| Issues in external projects | 54 |
-| External repositories | 26 |
-| External repository owners | 19 |
-| Issues closed as completed | 24 |
-| Open issues | 31 |
-| Closed as not planned | 1 |
-| Merged upstream changes | 9 |
-
-[Public findings and issue reports](https://github.com/issues?q=is%3Aissue+author%3ALucaFrancoAtlas) · [Pull requests and contributions](https://github.com/pulls?q=is%3Apr+author%3ALucaFrancoAtlas)
+September 27 – December 8, 2026.
 
 ## Technical Focus
 
@@ -123,6 +100,3 @@ Independent researcher and developer of ATLAS.
 
 Open to research collaborations and suitable opportunities in AI reliability, software quality, verification and evaluation.
 
----
-
-**Evidence over assumptions. Correctness over confidence.**
