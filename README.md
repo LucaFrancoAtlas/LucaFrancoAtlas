@@ -50,16 +50,16 @@ Confidential details are excluded. Each finding is described according to its pu
 
 ## Additional Upstream Contributions
 
-Nine upstream changes have been merged in connection with my findings, reproductions, reviews and follow-up work.
+Nine maintainer-authored upstream changes are associated with my work: six fixes or corrections linked to my own findings, plus three supporting test, review or follow-up contributions. The maintainers authored and merged the patches; the links below identify the exact changes.
 
 **OpenAI Agents SDK**
 - [#6237](https://github.com/openai/openai-agents-python/pull/6237) — preserve explicit call-specific rejections.
-- [#6271](https://github.com/openai/openai-agents-python/pull/6271) — cancellation regression-test coverage.
-- [#6276](https://github.com/openai/openai-agents-python/pull/6276) — correct an ineffective handoff graph assertion.
+- [#6271](https://github.com/openai/openai-agents-python/pull/6271) — strengthened after-turn cancellation test to verify a buffered agent update is preserved; the PR credits my reproducer and proposed regression test.
+- [#6276](https://github.com/openai/openai-agents-python/pull/6276) — added a meaningful assertion that a handoff agent has no direct end edge; the PR credits my assertion and mutation test.
 - [#5634](https://github.com/openai/openai-agents-python/pull/5634) — preserve completed guardrail results.
 - [#6323](https://github.com/openai/openai-agents-python/pull/6323) — correct parallel usage attribution.
-- [#6258](https://github.com/openai/openai-agents-python/pull/6258) — keep placeholder response IDs out of continuation and compaction.
-- [#6288](https://github.com/openai/openai-agents-python/pull/6288) — handle unmatched tool outputs in compaction history.
+- [#6258](https://github.com/openai/openai-agents-python/pull/6258) — placeholder response IDs excluded from continuation and compaction (supporting patch comparison).
+- [#6288](https://github.com/openai/openai-agents-python/pull/6288) — unmatched tool outputs handled when a compaction wrapper hides the store limit (supporting patch comparison).
 - [#6298](https://github.com/openai/openai-agents-python/pull/6298) — consistently write the current RunState schema.
 
 **Google DeepMind**
@@ -81,7 +81,7 @@ The report distinguishes duplicate-effect behaviour from broken server contracts
 
 Computer-assisted result: **A(18,6,5) ≤ 71**.
 
-The repository documents the reduction, exhaustive computational certificates and independent re-check. Status: computationally certified and independently re-run; not peer-reviewed; no formal Lean proof. The independent re-check log is still to be added to the repository.
+The repository documents the reduction, exhaustive computational certificates and independent re-check. Status: computational certificates are included; an independent re-run is documented, but its raw log is pending upload. Not peer-reviewed; no formal Lean proof.
 
 ### ATLAS
 An AI-assisted verification methodology built around reproducible failure isolation, minimal counterexamples, independent repair checks and explicit uncertainty boundaries.
@@ -89,7 +89,7 @@ An AI-assisted verification methodology built around reproducible failure isolat
 ## Research Activity
 
 **September 27 – December 8, 2026**  
-GitHub issue-search snapshot; counts may change as issues are opened or closed.
+GitHub issue-search snapshot checked on December 8, 2026; counts may change as issues are opened or closed.
 
 | Metric | Count |
 |---|---:|
