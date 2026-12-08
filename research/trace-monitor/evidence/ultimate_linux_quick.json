@@ -1,0 +1,300 @@
+{
+  "scope": "local abstract finite words, no MCP or security claim",
+  "mode": "quick",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "protocol": {
+    "K": "1,2,4,8,16,31,64",
+    "benchmark": "100 point substitutions + mixed interval queries; 3 reps; randomized method order; includes build; excludes input generation and disk",
+    "gate": "correctness mandatory; speed >=25% vs fastest of three baselines in both 1M nonoverflow scenarios; quick not eligible",
+    "lean": "NOT RUN: no Lean compiler included; written proof only"
+  },
+  "source_sha256": {
+    "trace_algebra.py": "42cce7eaf6528dc2727283a95f4254dbc4ff45a86f1bdc4b8c98d41de9944bff",
+    "prior_kernel.py": "2bd66c68cd939290208288ba9fe21693c45c0efc21ed3d7ae0ded1607f88fd01",
+    "verify_math.py": "6740106c5d0304c120327d5cc9ecd37766bd0a40387a34334dc8253147927624",
+    "final_test.py": "651dabd762d8c86a2c56c6f75363d542ba922705af69456dd35031ede491f488"
+  },
+  "algebra": [
+    {
+      "K": 1,
+      "states": 17,
+      "products": 289,
+      "generator_associativity_checks": 1445,
+      "triples_covered_by_induction": 4913,
+      "distinguishable_pairs": 136
+    },
+    {
+      "K": 2,
+      "states": 29,
+      "products": 841,
+      "generator_associativity_checks": 4205,
+      "triples_covered_by_induction": 24389,
+      "distinguishable_pairs": 406
+    },
+    {
+      "K": 4,
+      "states": 53,
+      "products": 2809,
+      "generator_associativity_checks": 14045,
+      "triples_covered_by_induction": 148877,
+      "distinguishable_pairs": 1378
+    },
+    {
+      "K": 8,
+      "states": 101,
+      "products": 10201,
+      "generator_associativity_checks": 51005,
+      "triples_covered_by_induction": 1030301,
+      "distinguishable_pairs": 5050
+    },
+    {
+      "K": 16,
+      "states": 197,
+      "products": 38809,
+      "generator_associativity_checks": 194045,
+      "triples_covered_by_induction": 7645373,
+      "distinguishable_pairs": 19306
+    },
+    {
+      "K": 31,
+      "states": 377,
+      "products": 142129,
+      "generator_associativity_checks": 710645,
+      "triples_covered_by_induction": 53582633,
+      "distinguishable_pairs": 70876
+    },
+    {
+      "K": 64,
+      "states": 773,
+      "products": 597529,
+      "generator_associativity_checks": 2987645,
+      "triples_covered_by_induction": 461889917,
+      "distinguishable_pairs": 298378
+    }
+  ],
+  "correctness": {
+    "edit_and_range": 10800,
+    "nonoverflow_checks": 9936,
+    "raw_split_checks": 395508
+  },
+  "previous_math": [
+    {
+      "K": 1,
+      "states": 17,
+      "final_classes": 11,
+      "rules": 12,
+      "pair_products": 289,
+      "distinguishable_pairs": 136,
+      "associativity_checks": 4913,
+      "all_rule_answers": 204
+    },
+    {
+      "K": 2,
+      "states": 29,
+      "final_classes": 19,
+      "rules": 24,
+      "pair_products": 841,
+      "distinguishable_pairs": 406,
+      "associativity_checks": 24389,
+      "all_rule_answers": 696
+    },
+    {
+      "K": 4,
+      "states": 53,
+      "final_classes": 35,
+      "rules": 60,
+      "pair_products": 2809,
+      "distinguishable_pairs": 1378,
+      "associativity_checks": 148877,
+      "all_rule_answers": 3180
+    },
+    {
+      "K": 8,
+      "states": 101,
+      "final_classes": 67,
+      "rules": 180,
+      "pair_products": 10201,
+      "distinguishable_pairs": 5050,
+      "associativity_checks": 20000,
+      "all_rule_answers": 18180
+    },
+    {
+      "K": 16,
+      "states": 197,
+      "final_classes": 131,
+      "rules": 612,
+      "pair_products": 38809,
+      "distinguishable_pairs": 19306,
+      "associativity_checks": 20000,
+      "all_rule_answers": 120564
+    },
+    {
+      "K": 31,
+      "states": 377,
+      "final_classes": 251,
+      "rules": 2112,
+      "pair_products": 142129,
+      "distinguishable_pairs": 70876,
+      "associativity_checks": 20000,
+      "all_rule_answers": 796224
+    },
+    {
+      "K": 64,
+      "states": 773,
+      "final_classes": 515,
+      "rules": 8580,
+      "pair_products": 597529,
+      "distinguishable_pairs": 298378,
+      "associativity_checks": 20000,
+      "all_rule_answers": 6632340
+    }
+  ],
+  "previous_contexts": 8000,
+  "previous_edits": 10080,
+  "benchmark": [
+    {
+      "n": 10000,
+      "shape": "overflow",
+      "rep": 0,
+      "nonoverflow": 0,
+      "queries": 20,
+      "timings": {
+        "generic_tree": {
+          "build_ms": 0.096367,
+          "update_query_ms": 0.133819,
+          "total_ms": 0.230186
+        },
+        "atlas": {
+          "build_ms": 0.119565,
+          "update_query_ms": 0.093748,
+          "total_ms": 0.213313
+        },
+        "rescan": {
+          "build_ms": 0.003763,
+          "update_query_ms": 0.267467,
+          "total_ms": 0.27123
+        },
+        "positions": {
+          "build_ms": 0.651429,
+          "update_query_ms": 0.047542,
+          "total_ms": 0.698971
+        }
+      }
+    },
+    {
+      "n": 10000,
+      "shape": "bounded_dense",
+      "rep": 0,
+      "nonoverflow": 20,
+      "queries": 20,
+      "timings": {
+        "rescan": {
+          "build_ms": 0.004613,
+          "update_query_ms": 0.199219,
+          "total_ms": 0.203832
+        },
+        "positions": {
+          "build_ms": 0.634001,
+          "update_query_ms": 0.069744,
+          "total_ms": 0.703745
+        },
+        "generic_tree": {
+          "build_ms": 0.060829,
+          "update_query_ms": 0.110852,
+          "total_ms": 0.171681
+        },
+        "atlas": {
+          "build_ms": 0.112868,
+          "update_query_ms": 0.117324,
+          "total_ms": 0.230192
+        }
+      }
+    },
+    {
+      "n": 10000,
+      "shape": "bounded_sparse",
+      "rep": 0,
+      "nonoverflow": 20,
+      "queries": 20,
+      "timings": {
+        "positions": {
+          "build_ms": 0.321661,
+          "update_query_ms": 0.037492,
+          "total_ms": 0.359153
+        },
+        "rescan": {
+          "build_ms": 0.001159,
+          "update_query_ms": 0.06928,
+          "total_ms": 0.070439
+        },
+        "generic_tree": {
+          "build_ms": 0.049444,
+          "update_query_ms": 0.091971,
+          "total_ms": 0.141415
+        },
+        "atlas": {
+          "build_ms": 0.099414,
+          "update_query_ms": 0.115289,
+          "total_ms": 0.214703
+        }
+      }
+    }
+  ],
+  "summary": [
+    {
+      "n": 10000,
+      "shape": "bounded_dense",
+      "median_total_ms": {
+        "atlas": 0.230192,
+        "generic_tree": 0.171681,
+        "positions": 0.703745,
+        "rescan": 0.203832
+      },
+      "median_update_query_ms": {
+        "atlas": 0.117324,
+        "generic_tree": 0.110852,
+        "positions": 0.069744,
+        "rescan": 0.199219
+      },
+      "gain": -0.340812320524694
+    },
+    {
+      "n": 10000,
+      "shape": "bounded_sparse",
+      "median_total_ms": {
+        "atlas": 0.214703,
+        "generic_tree": 0.141415,
+        "positions": 0.359153,
+        "rescan": 0.070439
+      },
+      "median_update_query_ms": {
+        "atlas": 0.115289,
+        "generic_tree": 0.091971,
+        "positions": 0.037492,
+        "rescan": 0.06928
+      },
+      "gain": -2.0480699612430615
+    },
+    {
+      "n": 10000,
+      "shape": "overflow",
+      "median_total_ms": {
+        "atlas": 0.213313,
+        "generic_tree": 0.230186,
+        "positions": 0.698971,
+        "rescan": 0.27123
+      },
+      "median_update_query_ms": {
+        "atlas": 0.093748,
+        "generic_tree": 0.133819,
+        "positions": 0.047542,
+        "rescan": 0.267467
+      },
+      "gain": 0.07330159088736932
+    }
+  ],
+  "performance_gate": "NOT_ELIGIBLE",
+  "status": "PASS_LOCAL_MATH",
+  "seconds": 16.04820199200003
+}
