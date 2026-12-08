@@ -58,15 +58,11 @@ Confidential details are excluded. Each finding is described according to its pu
 
 ## Additional Upstream Contributions
 
-The additional contributions below complement the findings listed above. These upstream patches were authored and merged by their respective maintainers; my contributions were reproductions, tests, analysis and review evidence.
+Maintainer-authored OpenAI changes supported by my reports, tests or review:
 
-- [OpenAI Agents SDK #6271](https://github.com/openai/openai-agents-python/pull/6271) — strengthened after-turn cancellation test to verify a buffered agent update is preserved; the PR credits my reproducer and proposed regression test.
-- [OpenAI Agents SDK #6276](https://github.com/openai/openai-agents-python/pull/6276) — added a meaningful assertion that a handoff agent has no direct end edge; the PR credits my assertion and mutation test.
-- [OpenAI Agents SDK #6258](https://github.com/openai/openai-agents-python/pull/6258) — placeholder response IDs excluded from continuation and compaction (supporting patch comparison).
-- [OpenAI Agents SDK #6288](https://github.com/openai/openai-agents-python/pull/6288) — unmatched tool outputs handled when a compaction wrapper hides the store limit (supporting patch comparison).
-- [OpenAI Agents SDK #6298](https://github.com/openai/openai-agents-python/pull/6298) — consistently write the current RunState schema.
-
-Also credited in three merged OpenAI documentation changes: [#6489](https://github.com/openai/openai-agents-python/pull/6489), [#6490](https://github.com/openai/openai-agents-python/pull/6490) and [#6516](https://github.com/openai/openai-agents-python/pull/6516).
+- Regression tests: [#6271](https://github.com/openai/openai-agents-python/pull/6271) · [#6276](https://github.com/openai/openai-agents-python/pull/6276)
+- Continuation, compaction and schema: [#6258](https://github.com/openai/openai-agents-python/pull/6258) · [#6288](https://github.com/openai/openai-agents-python/pull/6288) · [#6298](https://github.com/openai/openai-agents-python/pull/6298)
+- Credited documentation contributions: [#6489](https://github.com/openai/openai-agents-python/pull/6489) · [#6490](https://github.com/openai/openai-agents-python/pull/6490) · [#6516](https://github.com/openai/openai-agents-python/pull/6516)
 
 ## Independent Verification Projects
 
@@ -91,10 +87,6 @@ The repository documents the reduction, exhaustive computational certificates an
 
 ### ATLAS
 An AI-assisted verification methodology built around reproducible failure isolation, minimal counterexamples, independent repair checks and explicit uncertainty boundaries.
-
-## Research Period
-
-September 27 – December 8, 2026.
 
 ## Technical Focus
 
