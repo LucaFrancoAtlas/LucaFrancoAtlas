@@ -8,6 +8,16 @@ I investigate where software behavior diverges from its intended guarantees, dev
 
 Based in the Nuremberg region, Germany.
 
+## Security & Responsible Disclosure
+
+| Project | Status | Public evidence |
+| --- | --- | --- |
+| OpenAI · Agents SDK (Python) | Fix released; named acknowledgment | [v0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) |
+| OpenAI · Agents SDK (JavaScript) | Fix released; named acknowledgment | [v0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1) |
+| Gainium | Security report submitted privately (self-reported) | Public confirmation not independently verified |
+
+The two OpenAI releases acknowledge the same disclosure across both SDKs. Technical details are withheld.
+
 ## Selected Upstream Findings
 
 | Repository | Finding | Report → Fix |
