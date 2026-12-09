@@ -8,26 +8,16 @@ I investigate where software behavior diverges from its intended guarantees, dev
 
 Based in the Nuremberg region, Germany.
 
-## Selected Research
-
-**[ATLAS — Minimal Composable Trace Monitor](research/trace-monitor/README.md)**  
-Research prototype for finite-word temporal contracts. Exact minimum state counts derived in a written proof: $8K + 3$ for current verdicts and $12K + 5$ for composable monitoring. At $K = 64$, 773 composable states support 8,580 contracts.  
-[Python demo, proof and reproducibility instructions](research/trace-monitor/README.md)
-
-**[Mathematical Verification — A(18,6,5)](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)**  
-Computer-assisted result $A(18,6,5) \le 71$, with 39,176 computationally checked classes and a documented independent re-check.  
-[Proof chain, scripts and verification instructions](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)
-
 ## Selected Upstream Findings
 
 | Repository | Finding | Report → Fix |
 | --- | --- | --- |
 | OpenAI · agents-python | Parallel usage attribution | [#6314](https://github.com/openai/openai-agents-python/issues/6314) → [#6323](https://github.com/openai/openai-agents-python/pull/6323) |
 | OpenAI · agents-python | SQLite session-history integrity | [#6423](https://github.com/openai/openai-agents-python/issues/6423) → [#6449](https://github.com/openai/openai-agents-python/pull/6449) |
-| Google DeepMind · formal-conjectures | Mathematical counterexamples ($n = 14, 286$) | [#8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) → [#8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
 | OpenAI · agents-python | Approval-state integrity | [#6072](https://github.com/openai/openai-agents-python/issues/6072) → [#6237](https://github.com/openai/openai-agents-python/pull/6237) |
 | OpenAI · agents-python | Guardrail result preservation | [#5567](https://github.com/openai/openai-agents-python/issues/5567) → [#5634](https://github.com/openai/openai-agents-python/pull/5634) |
 | CrewAI · crewAI | Retry semantics and side-effect tests | [#9799](https://github.com/crewAIInc/crewAI/issues/9799) (open) |
+| Google DeepMind · formal-conjectures | Mathematical counterexamples ($n = 14, 286$) | [#8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) → [#8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
 
 Linked fixes were authored by maintainers; #6449 credits my report and rollback example and adapts MansurPro's patch.
 
@@ -39,6 +29,16 @@ Supporting analysis: [#6258](https://github.com/openai/openai-agents-python/pull
 Documentation: [#6489](https://github.com/openai/openai-agents-python/pull/6489), [#6490](https://github.com/openai/openai-agents-python/pull/6490), [#6516](https://github.com/openai/openai-agents-python/pull/6516)
 
 </details>
+
+## Selected Research
+
+**[ATLAS — Minimal Composable Trace Monitor](research/trace-monitor/README.md)**  
+Research prototype for finite-word temporal contracts. Exact minimum state counts derived in a written proof: $8K + 3$ for current verdicts and $12K + 5$ for composable monitoring. At $K = 64$, 773 composable states support 8,580 contracts.  
+[Python demo, proof and reproducibility instructions](research/trace-monitor/README.md)
+
+**[Mathematical Verification — A(18,6,5)](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)**  
+Computer-assisted result $A(18,6,5) \le 71$, with 39,176 computationally checked classes and a documented independent re-check.  
+[Proof chain, scripts and verification instructions](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)
 
 ## Methodology & Disclosure
 
