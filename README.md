@@ -52,4 +52,4 @@ Documentation: [#6489](https://github.com/openai/openai-agents-python/pull/6489)
 
 ---
 
-**Collaboration:** Open to research collaborations and opportunities in AI reliability and software verification. See my [GitHub profile](https://github.com/LucaFrancoAtlas) for public contact information.
+**Collaboration:** Open to research collaborations and opportunities in AI reliability and software verification.
