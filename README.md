@@ -20,14 +20,14 @@ The two OpenAI releases acknowledge the same disclosure across both SDKs. Techni
 
 ## Selected Upstream Findings
 
-| Repository | Finding | Report → Fix |
-| --- | --- | --- |
-| OpenAI · agents-python | Parallel usage attribution | [#6314](https://github.com/openai/openai-agents-python/issues/6314) → [#6323](https://github.com/openai/openai-agents-python/pull/6323) |
-| OpenAI · agents-python | SQLite session-history integrity | [#6423](https://github.com/openai/openai-agents-python/issues/6423) → [#6449](https://github.com/openai/openai-agents-python/pull/6449) |
-| OpenAI · agents-python | Approval-state integrity | [#6072](https://github.com/openai/openai-agents-python/issues/6072) → [#6237](https://github.com/openai/openai-agents-python/pull/6237) |
-| OpenAI · agents-python | Guardrail result preservation | [#5567](https://github.com/openai/openai-agents-python/issues/5567) → [#5634](https://github.com/openai/openai-agents-python/pull/5634) |
-| CrewAI · crewAI | Retry semantics and side-effect tests | [#9799](https://github.com/crewAIInc/crewAI/issues/9799) (open) |
-| Google DeepMind · formal-conjectures | Mathematical counterexamples ($n = 14, 286$) | [#8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) → [#8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
+| Reported (UTC) | Repository | Finding | Report → Fix |
+| --- | --- | --- | --- |
+| Dec 01, 2026 | OpenAI · agents-python | Parallel usage attribution | [#6314](https://github.com/openai/openai-agents-python/issues/6314) → [#6323](https://github.com/openai/openai-agents-python/pull/6323) |
+| Dec 04, 2026 | OpenAI · agents-python | SQLite session-history integrity | [#6423](https://github.com/openai/openai-agents-python/issues/6423) → [#6449](https://github.com/openai/openai-agents-python/pull/6449) |
+| Nov 18, 2026 | OpenAI · agents-python | Approval-state integrity | [#6072](https://github.com/openai/openai-agents-python/issues/6072) → [#6237](https://github.com/openai/openai-agents-python/pull/6237) |
+| Nov 06, 2026 | OpenAI · agents-python | Guardrail result preservation | [#5567](https://github.com/openai/openai-agents-python/issues/5567) → [#5634](https://github.com/openai/openai-agents-python/pull/5634) |
+| Nov 25, 2026 | CrewAI · crewAI | Retry semantics and side-effect tests | [#9799](https://github.com/crewAIInc/crewAI/issues/9799) (open) |
+| Nov 22, 2026 | Google DeepMind · formal-conjectures | Mathematical counterexamples ($n = 14, 286$) | [#8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) → [#8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
 
 Linked fixes were authored by maintainers; #6449 credits my report and rollback example and adapts MansurPro's patch.
 
@@ -63,3 +63,5 @@ Computer-assisted result $A(18,6,5) \le 71$, with 39,176 computationally checked
 ---
 
 **Collaboration:** Open to research collaborations and opportunities in AI reliability and software verification.
+
+*Previously known on GitHub as `lucafranco1994pot-cloud`.*
