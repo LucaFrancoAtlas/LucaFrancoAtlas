@@ -58,7 +58,7 @@ Computer-assisted result $A(18,6,5) \le 71$, with 39,176 computationally checked
 
 **Open verification work:** Lean verification and independent external review of the trace monitor; peer review, Lean formalization and publication of the original full independent re-check log for the mathematical result. Performance findings are workload-specific.
 
-**Responsible disclosure:** OpenAI Agents SDK (JS) — acknowledged and addressed in [v0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1). Details limited. Separate Python SDK session-semantics discussion: [#6567](https://github.com/openai/openai-agents-python/issues/6567) (not a security claim).
+Separate Python SDK session-semantics discussion: [#6567](https://github.com/openai/openai-agents-python/issues/6567) (not a security claim).
 
 ---
 
