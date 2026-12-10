@@ -18,7 +18,7 @@ Based in the Nuremberg region, Germany.
 
 The two OpenAI releases acknowledge the same disclosure across both SDKs. Technical details are withheld.
 
-## Selected Upstream Findings
+## Selected Merged Upstream Findings
 
 | Reported (UTC) | Repository | Finding | Report → Fix |
 | --- | --- | --- | --- |
@@ -26,7 +26,6 @@ The two OpenAI releases acknowledge the same disclosure across both SDKs. Techni
 | Dec 04, 2026 | OpenAI · agents-python | SQLite session-history integrity | [#6423](https://github.com/openai/openai-agents-python/issues/6423) → [#6449](https://github.com/openai/openai-agents-python/pull/6449) |
 | Nov 18, 2026 | OpenAI · agents-python | Approval-state integrity | [#6072](https://github.com/openai/openai-agents-python/issues/6072) → [#6237](https://github.com/openai/openai-agents-python/pull/6237) |
 | Nov 06, 2026 | OpenAI · agents-python | Guardrail result preservation | [#5567](https://github.com/openai/openai-agents-python/issues/5567) → [#5634](https://github.com/openai/openai-agents-python/pull/5634) |
-| Nov 25, 2026 | CrewAI · crewAI | Retry semantics and side-effect tests | [#9799](https://github.com/crewAIInc/crewAI/issues/9799) (open) |
 | Nov 22, 2026 | Google DeepMind · formal-conjectures | Mathematical counterexamples ($n = 14, 286$) | [#8191](https://github.com/google-deepmind/formal-conjectures/issues/8191) → [#8225](https://github.com/google-deepmind/formal-conjectures/pull/8225) |
 
 Linked fixes were authored by maintainers; #6449 credits my report and rollback example and adapts MansurPro's patch.
