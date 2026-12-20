@@ -8,6 +8,15 @@ I investigate where software behavior diverges from its intended guarantees, dev
 
 Based in the Nuremberg region, Germany.
 
+## A(18,6,5) and Brouwer’s table
+
+[Brouwer’s table of bounds for binary constant-weight codes](https://aeb.win.tue.nl/codes/Andw.html) lists **69 ≤ A(18,6,5) ≤ 72**. My [computational study](https://github.com/LucaFrancoAtlas/a18-6-5-beweis) asks how many 18-bit words of weight 5 can coexist if every pair differs in at least 6 positions.
+
+| Research question | Computational evidence | Review status |
+| --- | --- | --- |
+| [Can 72 codewords coexist?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/2) | The re-check log records 39,176 verified UNSAT cases, supporting **A(18,6,5) ≤ 71**. | The reduction and encoding await external review. |
+| [Can 70 codewords coexist?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1) | The search found no example across 65 starting cases. Excluding 70 would establish **A(18,6,5) = 69**. | Independent reproduction of the full search is pending. |
+
 ## Security & Responsible Disclosure
 
 | Project | Status | Public evidence |
@@ -45,17 +54,13 @@ Documentation: [#6489](https://github.com/openai/openai-agents-python/pull/6489)
 Research prototype for finite-word temporal contracts. Exact minimum state counts derived in a written proof: $8K + 3$ for current verdicts and $12K + 5$ for composable monitoring. At $K = 64$, 773 composable states support 8,580 contracts.  
 [Python demo, proof and reproducibility instructions](research/trace-monitor/README.md)
 
-**[Mathematical Verification — A(18,6,5)](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)**  
-Computer-assisted result $A(18,6,5) \le 71$, with 39,176 computationally checked classes and a documented independent re-check.  
-[Proof chain, scripts and verification instructions](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)
-
 ## Methodology & Disclosure
 
 **Approach:** AI-assisted research, minimal reproductions, regression testing, mathematical reasoning and certificate-based verification. I distinguish my reports from maintainer-authored fixes and distinguish executable checks from formal proofs and external validation.
 
 **Tooling used in the published research:** Python, CP-SAT, SAT solving (CaDiCaL, Kissat), DRAT certificates and drat-trim.
 
-**Open verification work:** Lean verification and independent external review of the trace monitor; peer review, Lean formalization and publication of the original full independent re-check log for the mathematical result. Performance findings are workload-specific.
+**Open verification work:** Lean verification and independent external review of the trace monitor; external review and Lean formalization of the coding theory results. Performance findings are workload-specific.
 
 Separate Python SDK session-semantics discussion: [#6567](https://github.com/openai/openai-agents-python/issues/6567) (not a security claim).
 
