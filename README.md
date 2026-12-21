@@ -23,6 +23,7 @@ Based in the Nuremberg region, Germany.
 | --- | --- | --- |
 | OpenAI · Agents SDK (Python) | Fix released; named acknowledgment | [v0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) |
 | OpenAI · Agents SDK (JavaScript) | Fix released; named acknowledgment | [v0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1) |
+| Gainium · API access control | Published advisory (Moderate) — restricted API keys exposed webhook identifiers for all bots | [GHSA-mr6x-5vjg-9vcv](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv) |
 | Gainium | Advisory published; fix released (1.134.13); credited as reporter | [GHSA-p9v5-x3f5-cv3f](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) |
 
 The two OpenAI releases acknowledge the same disclosure across both SDKs. Technical details are withheld.
