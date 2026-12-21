@@ -1,61 +1,52 @@
 # Luca Franco
 
-**Unabhängiger Forscher für KI-Zuverlässigkeit und Softwareverifikation**  
-Raum Nürnberg · KI-gestützte Forschung · Offen für bezahlte Pilotprojekte
+**Independent AI Reliability & Software Verification Researcher**  
+Nuremberg region, Germany · AI-assisted research · Open to paid pilot projects
 
-Ich untersuche, wo KI-Agenten und ihre Software trotz bestandener Tests falsche Ergebnisse liefern. Dazu suche ich das kleinste Beispiel, an dem sich der Fehler zuverlässig zeigen lässt. Daraus entwickle ich einen Test, der auch bei der nächsten Version noch greift.
+I investigate failures in AI agents and their software that slip through existing tests. I look for the smallest example that reliably reproduces a failure, then turn it into a regression test.
 
-> **Kann die Gesamtsumme stimmen, obwohl beide Einzelwerte falsch sind?**  
-> Im Beispiel aus dem OpenAI Agents SDK verbrauchten zwei parallele Agenten 10 und 200 Eingabetokens. Das SDK konnte insgesamt korrekt 210 melden und zugleich jedem Agenten 210 zuschreiben. [OpenAI würdigt meine Reproduktion, Diagnose und den Lösungsvorschlag.](https://github.com/openai/openai-agents-python/pull/6323)
+> **Can the total be right when both individual counts are wrong?**  
+> In an OpenAI Agents SDK example, two agents running in parallel used 10 and 200 input tokens. The SDK could report the correct total of 210 while attributing 210 tokens to each agent. [OpenAI credited my reproduction, diagnosis and proposed fix.](https://github.com/openai/openai-agents-python/pull/6323)
 
-<details>
-<summary><strong>English · Independent AI Reliability & Software Verification Researcher</strong></summary>
+## Security & Responsible Disclosure
 
-I find failures that pass existing tests. My work spans agent permissions, execution traces and mathematical counterexamples. I use AI-assisted research to turn failures into reproducible cases and regression tests.
-
-Available for paid evaluation pilots. For one agreed agent workflow, I can deliver a reproducible test case, a passing control and an executable check that distinguishes the two. The links below document my contributions and the changes made by project maintainers.
-
-</details>
-
-## Sicherheit und verantwortungsvolle Offenlegung
-
-| Projekt | Öffentlicher Nachweis |
+| Project | Public evidence |
 | --- | --- |
-| **OpenAI Agents SDK** | OpenAI nennt mich für dieselbe Sicherheitsmeldung in zwei Releases namentlich. Die Korrekturen erschienen in [Python 0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) und [JavaScript 0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1). |
-| **Gainium · API-Zugriffsrechte** | Eingeschränkte API-Schlüssel legten die Webhook-Kennungen aller Bots offen. [Veröffentlichte Meldung · Moderate](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv) |
-| **Gainium · Version 1.134.13** | Gainium hat den Fehler behoben und nennt mich als Melder. [Sicherheitshinweis und Danksagung](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) |
+| **OpenAI Agents SDK** | OpenAI acknowledged me by name for the same disclosure in two releases. The fixes shipped in [Python 0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript 0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1). |
+| **Gainium · API access control** | Restricted API keys exposed webhook identifiers for all bots. [Published advisory · Moderate](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv) |
+| **Gainium · Version 1.134.13** | Gainium released a fix and credited me as the reporter. [Advisory and acknowledgment](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) |
 
-## Codierungstheorie · A(18,6,5)
+## Coding theory · A(18,6,5)
 
-Wie viele 18-Bit-Wörter mit jeweils fünf Einsen lassen sich so auswählen, dass sich je zwei an mindestens sechs Stellen unterscheiden?
+How many 18-bit words with exactly five ones can we choose so that every pair differs in at least six positions?
 
-Ausgangspunkt meiner [Rechenstudie](https://github.com/LucaFrancoAtlas/a18-6-5-beweis) ist die Spanne **69 bis 72** aus [Brouwers Tabelle](https://aeb.win.tue.nl/codes/Andw.html). Beide Ergebnisse stehen zur unabhängigen Prüfung.
+My [computational study](https://github.com/LucaFrancoAtlas/a18-6-5-beweis) starts from the bounds **69 ≤ A(18,6,5) ≤ 72** in [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html). Both results below await independent review.
 
-| Ziel | Stand der Prüfung |
+| Research question | Evidence and open checks |
 | --- | --- |
-| [Obere Schranke 71](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/2) | Das Prüfprotokoll weist 39.176 als unlösbar bestätigte Teilfälle aus. Ob die Zerlegung und die Übersetzung ins Rechenmodell alle Möglichkeiten für 72 Wörter korrekt erfassen, muss noch extern geprüft werden. |
-| [Sind 70 Wörter möglich?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1) | Die Suche über 65 Startfälle ergab kein Beispiel. Eine unabhängige Wiederholung steht aus. Ein vollständiger Ausschluss von 70 würde den exakten Wert **69** ergeben. |
+| [Can we lower the upper bound to 71?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/2) | The verification log records 39,176 cases checked as unsatisfiable. External review is still needed to confirm that the case split and encoding cover every possible 72-word code. |
+| [Can 70 codewords coexist?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1) | The search found no example across 65 starting cases. Independent reproduction is pending. Ruling out 70 would establish **A(18,6,5) = 69**. |
 
-## Ausgewählte Open-Source-Beiträge
+## Selected open-source contributions
 
 ### Google DeepMind · Formal Conjectures
 
-Ich fand [zwei Gegenbeispiele für n = 14 und n = 286](https://github.com/google-deepmind/formal-conjectures/issues/8191) zu einer Vermutung über die Anzahl von Primzahlen in benachbarten Intervallen. Die [übernommene Änderung in Lean](https://github.com/google-deepmind/formal-conjectures/pull/8225) kennzeichnet die Vermutung als widerlegt.
+I reported [two counterexamples, n = 14 and n = 286](https://github.com/google-deepmind/formal-conjectures/issues/8191), to a conjecture about prime counts in adjacent intervals. The [merged Lean correction](https://github.com/google-deepmind/formal-conjectures/pull/8225) marks the conjecture as disproved.
 
-### OpenAI · Agents SDK für Python
+### OpenAI · Agents SDK for Python
 
-Die folgenden Beiträge würdigt der Maintainer unter meinem früheren GitHub-Namen `lucafranco1994pot-cloud`.
+The maintainer credited these contributions under my former GitHub username, `lucafranco1994pot-cloud`.
 
-| Was unbemerkt blieb | Mein Beitrag |
+| What went undetected | My contribution |
 | --- | --- |
-| Die Gesamtsumme verdeckte die falsche Zuordnung von Tokens. | [Ich reproduzierte den Fehler und schlug vor, den Verbrauch je Aufruf getrennt zu erfassen.](https://github.com/openai/openai-agents-python/pull/6323) |
-| Ein Test bestand auch dann, wenn beim Abbruch alle gepufferten Ereignisse verloren gingen. | [Ich leerte die Warteschlange gezielt und schlug einen Regressionstest vor.](https://github.com/openai/openai-agents-python/pull/6271) |
-| Ein Test akzeptierte eine unzulässige direkte Verbindung zum Endzustand nach der Übergabe an einen anderen Agenten. | [Ich lieferte die konkrete Prüfbedingung und einen Mutationstest.](https://github.com/openai/openai-agents-python/pull/6276) |
+| A correct total concealed incorrect token counts for individual agents. | [I reproduced the error and proposed tracking usage separately for each invocation.](https://github.com/openai/openai-agents-python/pull/6323) |
+| A cancellation test passed even when every buffered event was lost. | [I drained the queue to demonstrate the gap and proposed a regression test.](https://github.com/openai/openai-agents-python/pull/6271) |
+| A graph test accepted an invalid direct edge from an agent with a handoff to the end state. | [I supplied the assertion and a mutation test.](https://github.com/openai/openai-agents-python/pull/6276) |
 
-## Zusammenarbeit · Evaluation von KI-Agenten
+## Work with me · AI agent evaluation
 
-**Bezahltes Pilotprojekt für einen konkreten Arbeitsablauf.** Gemeinsam legen wir fest, welche Zusage der Agent einhalten muss. Ich prüfe beispielsweise, ob eine abgelehnte Aktion auch nach dem Fortsetzen einer Sitzung gesperrt bleibt.
+**Paid pilot for one agent workflow.** We agree on a specific guarantee to test. For example, does a rejected action stay blocked when a session resumes?
 
-Sie erhalten einen reproduzierbaren Testfall, einen Kontrollfall und eine ausführbare Prüfung mit dokumentiertem Soll- und Istverhalten. Damit lässt sich vor und nach einem Modellwechsel oder Fine-Tuning dieselbe Fähigkeit messen.
+I deliver a reproducible test case, a control case and an executable check documenting expected and observed behavior. Your team can rerun the same evaluation before and after fine-tuning or switching models.
 
-[Projektanfrage auf GitHub stellen](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Projektanfrage) · Anfragen sind öffentlich. Bitte keine vertraulichen Daten oder Sicherheitsmeldungen einstellen.
+[Start a project inquiry on GitHub](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) · Inquiries are public. Please keep confidential information and security reports out of public issues.
