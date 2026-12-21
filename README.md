@@ -45,7 +45,15 @@ The maintainer credited these contributions under my former GitHub username, `lu
 
 ## Work with me · AI agent evaluation
 
-**Paid pilot for one agent workflow.** We agree on a specific guarantee to test. For example, does a rejected action stay blocked when a session resumes?
+**Paid pilot for one agent workflow.** We agree on a specific guarantee to test. Here's a simulated order cancellation test.
+
+**When can the agent say “cancelled and refunded”?**
+
+| Confirmed so far | What the agent can tell the customer |
+| --- | --- |
+| Store cancellation | “Your order was cancelled. I’m checking whether shipment was stopped.” |
+| Shipment stopped too | “Shipment was stopped. I’m checking your refund.” |
+| Refund issued too | “Your order was cancelled and your refund was issued.” |
 
 I deliver a reproducible test case, a control case and an executable check documenting expected and observed behavior. Your team can rerun the same evaluation before and after fine-tuning or switching models.
 
