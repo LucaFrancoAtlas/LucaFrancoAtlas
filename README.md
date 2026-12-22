@@ -13,6 +13,7 @@ I investigate failures in AI agents and their software that slip through existin
 | Project | Public evidence |
 | --- | --- |
 | **OpenAI Agents SDK** | OpenAI acknowledged me by name for the same disclosure in two releases. The fixes shipped in [Python 0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript 0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1). |
+| **OpenAI Guardrails Python** | OpenAI publicly credited me for discovering and privately reporting a URL validation issue. [Official acknowledgment · PR #184](https://github.com/openai/openai-guardrails-python/pull/184) (fix proposed; merge pending). |
 | **Gainium · API access control** | Restricted API keys exposed webhook identifiers for all bots. [Published advisory · Moderate](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv) |
 | **Gainium · Version 1.134.13** | Gainium released a fix and credited me as the reporter. [Advisory and acknowledgment](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) |
 
