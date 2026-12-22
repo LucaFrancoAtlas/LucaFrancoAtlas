@@ -19,16 +19,14 @@ I investigate failures in AI agents and their software that slip through existin
 
 ## Coding theory · A(18,6,5)
 
-How many 18-bit words with exactly five ones can we choose so that every pair differs in at least six positions?
+How many 18-bit words with five ones can we choose if every pair differs in at least six positions? [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html) lists **69–72**. I checked [three 69-word constructions in Lean](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/Hamming69.lean).
 
-[Lean checks three 69-word constructions](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/Hamming69.lean). The open question in my [computational study](https://github.com/LucaFrancoAtlas/a18-6-5-beweis) is whether a 70th word is possible in any construction.
-
-| Target | Evidence for review |
+| Research question | What I checked |
 | --- | --- |
-| Exclude 72 words | I rechecked [39,176 residual cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/README.md) locally with LRAT certificates. The reduction and encoding still need independent review. |
-| Exclude 70 words | [Two traversals of 65 root cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/REPLAY70.md) found no witness. Both share code. A complete exclusion would establish **A(18,6,5) = 69**. |
+| Can we lower the upper bound to 71? | I re-solved [39,176 residual cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/cover71.py) by exact cover after checking their LRAT certificates locally. |
+| Is the maximum exactly 69? | A [65-root search](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/extended/terminal_counts.json) tested 208,817,218 third-link options and found no 70-word witness. |
 
-[Run the checks and inspect the open proof steps](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/REVIEW.md) · [Lean lemmas](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/LinkBound70.lean) · [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html)
+Both upper-bound arguments need independent review of the reductions. [Reproduce the checks](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/CHECKS.md) · [Inspect a small certificate](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/CHECKS.md#test-one-70-word-branch-first) · [Read the conditional Lean proofs](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/LinkBound70.lean)
 
 ## Selected open-source contributions
 
