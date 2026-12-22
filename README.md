@@ -21,12 +21,14 @@ I investigate failures in AI agents and their software that slip through existin
 
 How many 18-bit words with exactly five ones can we choose so that every pair differs in at least six positions?
 
-My [computational study](https://github.com/LucaFrancoAtlas/a18-6-5-beweis) starts from the bounds **69 ≤ A(18,6,5) ≤ 72** in [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html). Both results below await independent review.
+[Lean checks three 69-word constructions](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/Hamming69.lean). The open question in my [computational study](https://github.com/LucaFrancoAtlas/a18-6-5-beweis) is whether a 70th word is possible in any construction.
 
-| Research question | Evidence and open checks |
+| Target | Evidence for review |
 | --- | --- |
-| [Can we lower the upper bound to 71?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/2) | The verification log records 39,176 cases checked as unsatisfiable. External review is still needed to confirm that the case split and encoding cover every possible 72-word code. |
-| [Can 70 codewords coexist?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1) | The search found no example across 65 starting cases. Independent reproduction is pending. Ruling out 70 would establish **A(18,6,5) = 69**. |
+| Exclude 72 words | I rechecked [39,176 residual cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/README.md) locally with LRAT certificates. The reduction and encoding still need independent review. |
+| Exclude 70 words | [Two traversals of 65 root cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/REPLAY70.md) found no witness. Both share code. A complete exclusion would establish **A(18,6,5) = 69**. |
+
+[Run the checks and inspect the open proof steps](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/REVIEW.md) · [Lean lemmas](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/LinkBound70.lean) · [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html)
 
 ## Selected open-source contributions
 
