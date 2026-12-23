@@ -38,6 +38,7 @@ Only cases that the maintainers have fixed. Newest first.
 
 | Project | Result |
 | --- | --- |
+| **OpenAI Agents SDK · Python and JavaScript** | One approval-state security issue, fixed in both implementations. OpenAI credited my report in [Python 0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript 0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1). |
 | **OpenAI Guardrails** | URL validation issue, reported privately. [Fix merged 22 Dec 2026, with credit](https://github.com/openai/openai-guardrails-python/pull/184) |
 | **Gainium** | A restricted API key could change settings used by other bots. [Fixed in 1.134.13, Moderate](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) |
 | **Gainium** | Read-only and single-bot API keys exposed the webhook identifiers of all bots. [Fixed in 1.158.4, Moderate](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv) |
