@@ -29,14 +29,20 @@ I use **ATLAS**, my AI-assisted verification framework, to build two tests that 
 
 Nuremberg region, Germany · **Open to jobs and paid pilots** · [Work with me](#work-with-me)
 
-### OpenAI · The agent ran a rejected action
-
-Choosing “always approve” for a later call could erase an earlier rejection of the same tool. OpenAI fixed [the bug](https://github.com/openai/openai-agents-python/issues/6072) and thanked me by name in the [Python](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1) release notes.
-
 [15 merged OpenAI pull requests](https://github.com/search?q=org%3Aopenai+is%3Apr+is%3Amerged+mentions%3ALucaFrancoAtlas&type=pullrequests) credit my work across code, tests and documentation. [One maintainer](https://github.com/openai/openai-agents-python/pull/6616) thanked me for “the reproducer, patch and tests”.
 
-### Gainium · Cross-account access rated High
+### Security reports
 
+**OpenAI Agents SDK · Python and JavaScript**  
+I rejected a tool call, then chose “always approve” for a different call to the same tool. **The rejected call ran when the agent resumed.** OpenAI credited [my report](https://github.com/openai/openai-agents-python/issues/6072) in the release notes for [Python 0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript 0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1).
+
+**OpenAI Guardrails · URL validation**  
+The filter could approve a URL that another parser read as a different destination. OpenAI [credited my private report in the merged fix](https://github.com/openai/openai-guardrails-python/pull/184), which checks both the original and normalized URL.
+
+**Gainium · Critical · Unauthorized container control**  
+After a password reset in my local test, Gainium’s main API rejected the old session, but its admin service still accepted it. Self-hosted installations using the old sample secret also allowed container control without an account. Gainium [credited me as the reporter](https://github.com/Gainium/admin-sh/security/advisories/GHSA-wp4p-m9mw-hj3x) and fixed both cases in `admin-sh` 1.4.6 and the updated Docker configuration.
+
+**Gainium · High · Cross-account access**  
 In a local test with three fictional accounts, **I signed in as Alice and could read Bob’s and Carol’s hedge deals.** Gainium fixed the issue in 1.159.22 and [credited me as the reporter](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-xmj2-6j58-3fhp).
 
 ### Google DeepMind · `research open` → `research solved`
@@ -45,8 +51,6 @@ I reported [`n = 14` and `n = 286`](https://github.com/google-deepmind/formal-co
 
 <details>
 <summary><strong>More fixes and security advisories</strong></summary>
-
-**OpenAI Guardrails** · Two URL parsers could disagree about the destination. [Private report acknowledged in the merged fix](https://github.com/openai/openai-guardrails-python/pull/184).
 
 **Gainium** · Two earlier advisories cover [restricted keys changing other bots’ settings](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) and [read-only keys exposing webhook identifiers](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv). Both are rated Moderate.
 
