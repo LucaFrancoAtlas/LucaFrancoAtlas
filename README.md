@@ -65,9 +65,13 @@ Some credits use my former handle, `lucafranco1994pot-cloud`. Maintainers wrote 
 </details>
 
 <details>
-<summary><strong>Ongoing research · A(18,6,5)</strong></summary>
+<summary><strong>Ongoing research · A(18,6,5) · Is 69 the maximum?</strong></summary>
 
-How many 18-bit words with exactly five ones can differ pairwise in at least six positions? I’m investigating a tighter upper bound. My computer-assisted argument still needs independent review. [Published bounds](https://aeb.win.tue.nl/codes/Andw.html) · [Reproduce my checks](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/CHECKS.md)
+How many 18-bit strings with exactly five ones can we choose so that every pair differs in at least six positions? [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html) gives a range of 69 to 72.
+
+After checking 39,176 cases, I [propose an upper bound of 71](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/2). In a [separate search across 65 starting cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1), I found no code with 70 words. **I conjecture that 69 is optimal.**
+
+Both searches still need independent review to confirm they cover every case. [Reproduce my checks](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/CHECKS.md)
 
 </details>
 
