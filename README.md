@@ -49,6 +49,14 @@ In a local test with three fictional accounts, **I signed in as Alice and could 
 
 I reported [`n = 14` and `n = 286`](https://github.com/google-deepmind/formal-conjectures/issues/8191) as counterexamples to a prime-counting conjecture in *Formal Conjectures*. A reviewer [checked all eight cases at `n = 14` independently](https://github.com/google-deepmind/formal-conjectures/pull/8225#pullrequestreview-6042882912). [WorldianAI’s merged Lean proof](https://github.com/google-deepmind/formal-conjectures/pull/8225) used that single counterexample to [disprove the conjecture](https://github.com/google-deepmind/formal-conjectures/pull/8225/files).
 
+### [Mathematical research · proofs and reproducible checks](https://github.com/LucaFrancoAtlas/mathematical-research)
+
+- [Erdős 64 · Cube lifts](https://github.com/LucaFrancoAtlas/mathematical-research/issues/1) — In every abelian lift of the 3-cube, each vertex lies on a cycle of length 4, 8 or 16. A 56-vertex example shows why 16 is needed.
+- [Erdős 86 · Hypercubes](https://github.com/LucaFrancoAtlas/mathematical-research/issues/2) — For square-free cube graphs with coordinatewise monotone (unate) directional edge indicators, the edge density tends to zero.
+- [Gaps after squares](https://github.com/LucaFrancoAtlas/mathematical-research/issues/3) — A square can be followed by exactly 158 consecutive integers that each have a prime divisor at most 73. A run of 159 is impossible. Python and C++ reproduce all 21 table entries.
+
+These AI-assisted notes are open for review. Both general Erdős problems remain open. [What Lean checks](https://github.com/LucaFrancoAtlas/mathematical-research/blob/main/CHECKS.md) · [Run the checks](https://github.com/LucaFrancoAtlas/mathematical-research/blob/main/verify.py)
+
 <details>
 <summary><strong>More fixes and security advisories</strong></summary>
 
