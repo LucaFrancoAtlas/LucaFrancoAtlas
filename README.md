@@ -49,13 +49,21 @@ In a local test with three fictional accounts, **I signed in as Alice and could 
 
 I reported [`n = 14` and `n = 286`](https://github.com/google-deepmind/formal-conjectures/issues/8191) as counterexamples to a prime-counting conjecture in *Formal Conjectures*. A reviewer [checked all eight cases at `n = 14` independently](https://github.com/google-deepmind/formal-conjectures/pull/8225#pullrequestreview-6042882912). [WorldianAI’s merged Lean proof](https://github.com/google-deepmind/formal-conjectures/pull/8225) used that single counterexample to [disprove the conjecture](https://github.com/google-deepmind/formal-conjectures/pull/8225/files).
 
-### [Mathematical research · proofs and reproducible checks](https://github.com/LucaFrancoAtlas/mathematical-research)
+## [A(18,6,5) · Can 70 codewords coexist?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)
 
-- [Erdős 64 · Cube lifts](https://github.com/LucaFrancoAtlas/mathematical-research/issues/1) — In every abelian lift of the 3-cube, each vertex lies on a cycle of length 4, 8 or 16. A 56-vertex example shows why 16 is needed.
-- [Erdős 86 · Hypercubes](https://github.com/LucaFrancoAtlas/mathematical-research/issues/2) — For square-free cube graphs with coordinatewise monotone (unate) directional edge indicators, the edge density tends to zero.
-- [Gaps after squares](https://github.com/LucaFrancoAtlas/mathematical-research/issues/3) — A square can be followed by exactly 158 consecutive integers that each have a prime divisor at most 73. A run of 159 is impossible. Python and C++ reproduce all 21 table entries.
+How many 18-bit strings with exactly five ones can we choose if every pair differs in at least six positions? [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html) lists **69 to 72**. [Three Lean-checked examples](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/Hamming69.lean) show that 69 is possible.
 
-These AI-assisted notes are open for review. Both general Erdős problems remain open. [What Lean checks](https://github.com/LucaFrancoAtlas/mathematical-research/blob/main/CHECKS.md) · [Run the checks](https://github.com/LucaFrancoAtlas/mathematical-research/blob/main/verify.py)
+### [70 · Is 69 the maximum?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1)
+
+My search found **no 70-word code** across [65 starting cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/extended/terminal_counts.json) and 208,817,218 candidate extensions. If the search covers every possibility, 69 is optimal. [Check one branch and its certificate](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/CHECKS.md#test-one-70-word-branch-first).
+
+### [71 · Proposed upper bound](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/2)
+
+To rule out 72 codewords, I reduced the problem to [39,176 cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/expected71.json). A [second implementation](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/cover71.py) checked all of them by exact cover and found **zero completions**.
+
+Both claims still need independent review of the reductions and search coverage. [Reproduce both checks](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/CHECKS.md) · [See what Lean proves](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/LinkBound70.lean)
+
+**[Other research](https://github.com/LucaFrancoAtlas/mathematical-research)** · [Erdős 64 · Cube lifts](https://github.com/LucaFrancoAtlas/mathematical-research/issues/1) · [Erdős 86 · Hypercubes](https://github.com/LucaFrancoAtlas/mathematical-research/issues/2) · [Gaps after squares · 73 and 158](https://github.com/LucaFrancoAtlas/mathematical-research/issues/3)
 
 <details>
 <summary><strong>More fixes and security advisories</strong></summary>
@@ -73,17 +81,6 @@ These AI-assisted notes are open for review. Both general Erdős problems remain
 | Gainium | A bot could stop with its position still open. | [#21](https://github.com/Gainium/main-app-sh/issues/21) → [89570d8](https://github.com/Gainium/main-app-sh/commit/89570d8754c1d76a0271ab166c39e5d59c313c63) |
 
 Some credits use my former handle, `lucafranco1994pot-cloud`. Maintainers wrote the final fixes unless otherwise credited.
-
-</details>
-
-<details>
-<summary><strong>Ongoing research · A(18,6,5) · Is 69 the maximum?</strong></summary>
-
-How many 18-bit strings with exactly five ones can we choose so that every pair differs in at least six positions? [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html) gives a range of 69 to 72.
-
-After checking 39,176 cases, I [propose an upper bound of 71](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/2). In a [separate search across 65 starting cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1), I found no code with 70 words. **I conjecture that 69 is optimal.**
-
-Both searches still need independent review to confirm they cover every case. [Reproduce my checks](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/CHECKS.md)
 
 </details>
 
