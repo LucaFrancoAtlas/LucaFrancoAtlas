@@ -31,6 +31,14 @@ Nuremberg region, Germany · **Open to jobs and paid pilots** · [Work with me](
 
 [15 merged OpenAI pull requests](https://github.com/search?q=org%3Aopenai+is%3Apr+is%3Amerged+mentions%3ALucaFrancoAtlas&type=pullrequests) credit my work across code, tests and documentation. [One maintainer](https://github.com/openai/openai-agents-python/pull/6616) thanked me for “the reproducer, patch and tests”.
 
+### OpenAI · Reliability fixes
+
+**Codex Security · Recovering interrupted scans**  
+When a scan stopped, recovery could silently drop distinct findings that looked alike. Across 223 simulated scan interruptions, recovery missed **17 findings before my patch and none afterward**. OpenAI merged [my fix and two regression tests](https://github.com/openai/codex-security/pull/4318).
+
+**Guardrails · Measuring detection across conversation turns**  
+I ran the same four simulated conversations twice. Adding a second check cut the first check’s measured recall **from 2/2 to 1/2** because the evaluator stopped both checks as soon as either triggered. OpenAI [fixed the evaluator](https://github.com/openai/openai-guardrails-python/pull/190) after [my report](https://github.com/openai/openai-guardrails-python/issues/168).
+
 ### Security reports
 
 **OpenAI Agents SDK · Python and JavaScript**  
