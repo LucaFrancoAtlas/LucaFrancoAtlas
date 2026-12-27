@@ -39,6 +39,10 @@ When a scan stopped, recovery could silently drop distinct findings that looked 
 **Guardrails · Measuring detection across conversation turns**  
 I ran the same four simulated conversations twice. Adding a second check cut the first check’s measured recall **from 2/2 to 1/2** because the evaluator stopped both checks as soon as either triggered. OpenAI [fixed the evaluator](https://github.com/openai/openai-guardrails-python/pull/190) after [my report](https://github.com/openai/openai-guardrails-python/issues/168).
 
+### SaveSlot · Retrying a refused confirmation
+
+SaveSlot refused a confirmation because the item had changed. **Repeating the same request could approve content the person had never seen.** The maintainers cited [my report](https://github.com/fluxvita/saveslot/discussions/1547) in their [design decision](https://github.com/fluxvita/saveslot/pull/1550) and [merged the fix with regression tests](https://github.com/fluxvita/saveslot/pull/1611).
+
 ### Security reports
 
 **OpenAI Agents SDK · Python and JavaScript**  
