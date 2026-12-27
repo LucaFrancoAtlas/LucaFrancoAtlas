@@ -57,21 +57,9 @@ In a local test with three fictional accounts, **I signed in as Alice and could 
 
 I reported [`n = 14` and `n = 286`](https://github.com/google-deepmind/formal-conjectures/issues/8191) as counterexamples to a prime-counting conjecture in *Formal Conjectures*. A reviewer [checked all eight cases at `n = 14` independently](https://github.com/google-deepmind/formal-conjectures/pull/8225#pullrequestreview-6042882912). [WorldianAI’s merged Lean proof](https://github.com/google-deepmind/formal-conjectures/pull/8225) used that single counterexample to [disprove the conjecture](https://github.com/google-deepmind/formal-conjectures/pull/8225/files).
 
-## [A(18,6,5) · Can 70 codewords coexist?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis)
+### A(18,6,5) · Three codes verified in Lean
 
-How many 18-bit strings with exactly five ones can we choose if every pair differs in at least six positions? [Brouwer’s table](https://aeb.win.tue.nl/codes/Andw.html) lists **69 to 72**. [Three Lean-checked examples](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/Hamming69.lean) show that 69 is possible.
-
-### [70 · Is 69 the maximum?](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1)
-
-My search found **no 70-word code** across [65 starting cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/extended/terminal_counts.json) and 208,817,218 candidate extensions. If the search covers every possibility, 69 is optimal. [Check one branch and its certificate](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/CHECKS.md#test-one-70-word-branch-first).
-
-### [71 · Proposed upper bound](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/2)
-
-To rule out 72 codewords, I reduced the problem to [39,176 cases](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/expected71.json). A [second implementation](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/cover71.py) checked all of them by exact cover and found **zero completions**.
-
-Both claims still need independent review of the reductions and search coverage. [Reproduce both checks](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/CHECKS.md) · [See what Lean proves](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/LinkBound70.lean)
-
-**[Other research](https://github.com/LucaFrancoAtlas/mathematical-research)** · [Erdős 64 · Cube lifts](https://github.com/LucaFrancoAtlas/mathematical-research/issues/1) · [Erdős 86 · Hypercubes](https://github.com/LucaFrancoAtlas/mathematical-research/issues/2) · [Gaps after squares · 73 and 158](https://github.com/LucaFrancoAtlas/mathematical-research/issues/3)
+I verified [three constructions with 69 codewords each](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/Hamming69.lean) in Lean. Each codeword has 18 bits and exactly five ones. Within each code, every pair differs in at least six positions.
 
 <details>
 <summary><strong>More fixes and security advisories</strong></summary>
