@@ -65,9 +65,11 @@ I reported [`n = 14` and `n = 286`](https://github.com/google-deepmind/formal-co
 
 Every admissible set of 50 integers spans at least 246 from smallest to largest. I contributed a [formal proof of this known bound](https://github.com/daniel-munro/leaps-in-bounds/pull/947). A Claude agent working within ATLAS wrote the proof, and the Lean kernel checked all 12,423 branches of the search. The project merged the [certificate](https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/admissible-tuple/admissible-tuple-50-lower-246.yml) on 27 December 2026.
 
-### A(18,6,5) · Three codes verified in Lean
+### A(18,6,5) · Three inequivalent 69-word codes
 
-I verified [three constructions with 69 codewords each](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/Hamming69.lean) in Lean. Each codeword has 18 bits and exactly five ones. Within each code, every pair differs in at least six positions.
+I verified [three codes with 69 words each](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/6cce676feeed5dfdbc2700aa84098d166953c10b/audit-2026-12-21/Hamming69.lean) in Lean. Each word has 18 bits and exactly five ones. Within each code, every pair differs in at least six positions.
+
+Could these be the same code with the bits rearranged? I used Python to count pairs that differ in exactly six positions. The three counts were **1,253, 1,264 and 1,258**. Rearranging the coordinates preserves that count, so no two of the codes are equivalent under a coordinate permutation.
 
 <details>
 <summary><strong>More fixes and security advisories</strong></summary>
