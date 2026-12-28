@@ -61,6 +61,10 @@ In a local test with three fictional accounts, **I signed in as Alice and could 
 
 I reported [`n = 14` and `n = 286`](https://github.com/google-deepmind/formal-conjectures/issues/8191) as counterexamples to a prime-counting conjecture in *Formal Conjectures*. A reviewer [checked all eight cases at `n = 14` independently](https://github.com/google-deepmind/formal-conjectures/pull/8225#pullrequestreview-6042882912). [WorldianAI’s merged Lean proof](https://github.com/google-deepmind/formal-conjectures/pull/8225) used that single counterexample to [disprove the conjecture](https://github.com/google-deepmind/formal-conjectures/pull/8225/files).
 
+### Leaps in Bounds · A Lean proof of H(50) ≥ 246
+
+Every admissible set of 50 integers spans at least 246 from smallest to largest. I contributed a [formal proof of this known bound](https://github.com/daniel-munro/leaps-in-bounds/pull/947). A Claude agent working within ATLAS wrote the proof, and the Lean kernel checked all 12,423 branches of the search. The project merged the [certificate](https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/admissible-tuple/admissible-tuple-50-lower-246.yml) on 27 December 2026.
+
 ### A(18,6,5) · Three codes verified in Lean
 
 I verified [three constructions with 69 codewords each](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/audit-2026-12-21/Hamming69.lean) in Lean. Each codeword has 18 bits and exactly five ones. Within each code, every pair differs in at least six positions.
