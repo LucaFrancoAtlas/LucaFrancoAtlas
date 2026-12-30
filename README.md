@@ -2,7 +2,13 @@
 
 I test what happens when an AI agent retries a payment, resumes after a crash or asks for approval. I use **LLAtlas**, my AI-assisted verification framework, to build two tests that differ in one detail and explain why only one fails.
 
-Nuremberg region, Germany · **Open to jobs and paid pilots** · [Work with me](#work-with-me)
+### How I work
+
+I’m a self-taught researcher working at the intersection of AI, software verification and mathematics.
+
+I develop LLAtlas in natural language and direct AI systems to translate my ideas into executable code and run tests. I design the verification methods, challenge the results and decide which findings are ready to submit.
+
+Nuremberg region, Germany · **Open to roles in AI red teaming, agent testing and conversational AI design, as well as paid pilot projects** · [Work with me](#work-with-me)
 
 [Software](#software) · [Security reports](#security-reports) · [Mathematics](#mathematics)
 
