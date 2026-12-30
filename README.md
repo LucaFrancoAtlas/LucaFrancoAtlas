@@ -4,7 +4,7 @@ I test how AI agents handle retries, crashes and approvals. In mathematics, I lo
 
 ### How I work
 
-I’m a self-taught researcher working at the intersection of AI, software verification and mathematics.
+I’m a self-taught researcher working at the intersection of AI, software verification and mathematics. I began my independent research in September 2026.
 
 I develop LLAtlas in natural language and direct AI systems to translate my ideas into executable code and run tests. I design the verification methods, challenge the results and decide which findings are ready to submit.
 
