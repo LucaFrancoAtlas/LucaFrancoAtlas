@@ -1,6 +1,6 @@
 # Luca Franco · Software verification
 
-I test what happens when an AI agent retries a payment, resumes after a crash or asks for approval. I use **LLAtlas**, my AI-assisted verification framework, to build two tests that differ in one detail and explain why only one fails.
+I test how AI agents handle retries, crashes and approvals. In mathematics, I look for counterexamples and use Lean to check proofs. I use **LLAtlas**, my AI-assisted verification framework, to make both kinds of work reproducible.
 
 ### How I work
 
