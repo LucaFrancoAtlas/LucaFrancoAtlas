@@ -39,7 +39,7 @@ When a scan stopped, recovery could silently drop distinct findings that looked 
 **LangChain · When a default value skips human review**  
 In my Python test, the model omitted `recursive`. The approval check saw a missing key and let the call through. The tool used its default, `True`. I tested two ways to trigger review and [documented both in the merged guide update](https://github.com/langchain-ai/docs/pull/9375).
 
-[At least 15 merged OpenAI pull requests](https://github.com/search?q=org%3Aopenai+is%3Apr+is%3Amerged+mentions%3ALucaFrancoAtlas&type=pullrequests) credit my work across code, tests and documentation. [One maintainer](https://github.com/openai/openai-agents-python/pull/6616) thanked me for “the reproducer, patch and tests”.
+**At least 23 merged PRs across OpenAI repositories** · [1 I authored](https://github.com/openai/codex-security/pull/4318), [15 that credit my work](https://github.com/search?q=org%3Aopenai+is%3Apr+is%3Amerged+mentions%3ALucaFrancoAtlas&type=pullrequests) and 7 more that fixed issues I reported. [One maintainer](https://github.com/openai/openai-agents-python/pull/6616) thanked me for “the reproducer, patch and tests”.
 
 <details>
 <summary><strong>More reliability work · SaveSlot, Guardrails, trading systems and ongoing contributions</strong></summary>
@@ -128,4 +128,6 @@ How many questions does it take to divide goods fairly if each person values all
 
 **What must your agent never do, even on a retry?** I’ll test one workflow against one rule and give you a check you can rerun. If it fails, you’ll get a minimal example alongside a passing control.
 
-[Start a project inquiry](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) · This opens a public issue. Please leave out confidential details.
+**Private or job-related?** Email me at the address in my profile sidebar.
+
+[Start a public project inquiry](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) · Please leave out confidential details.
