@@ -1,16 +1,15 @@
 # Luca Franco · Software verification
 
-I test how AI agents handle retries, crashes and approvals. In mathematics, I look for counterexamples and use Lean to check proofs. I use **LLAtlas**, my AI-assisted verification framework, to make both kinds of work reproducible.
-
-### How I work
+I test how AI agents handle retries, crashes and approvals. In mathematics, I look for counterexamples and check proofs in Lean.
 
 I’m a self-taught researcher working at the intersection of AI, software verification and mathematics. I began my independent research in September 2026.
 
-I develop LLAtlas in natural language and direct AI systems to translate my ideas into executable code and run tests. I design the verification methods, challenge the results and decide which findings are ready to submit.
+I design **LLAtlas**, my verification framework, in plain language. I direct AI to write code and run tests, then challenge the results and decide what to submit.
 
-Nuremberg region, Germany · **Open to roles in AI red teaming, agent testing and conversational AI design, as well as paid pilot projects** · [Work with me](#work-with-me)
+Nuremberg region, Germany  
+**Open to work** in AI red teaming, agent testing and conversational AI design, including paid pilots.
 
-[Software](#software) · [Security reports](#security-reports) · [Mathematics](#mathematics)
+[Software](#software) · [Security reports](#security-reports) · [Mathematics](#mathematics) · [Work with me](#work-with-me)
 
 ## Five reports. Five fixes. One OpenAI release.
 
@@ -39,22 +38,20 @@ First report 23 Dec 2026 at 05:41:07 UTC · Last merge 24 Dec 2026 at 05:04:57 U
 
 ## Software
 
-**OpenAI Codex Security · Recovering interrupted scans**  
-When a scan stopped, recovery could silently drop distinct findings that looked alike. Across 223 simulated scan interruptions, recovery missed **17 findings before my patch and none afterward**. OpenAI merged [my fix and two regression tests](https://github.com/openai/codex-security/pull/4318).
+**OpenAI Codex Security** · In 223 simulated scan interruptions, [my merged patch](https://github.com/openai/codex-security/pull/4318) reduced missed findings from **17 to zero**.
 
-**LangChain · When a default value skips human review**  
-In my Python test, the model omitted `recursive`. The approval check saw a missing key and let the call through. The tool used its default, `True`. I tested two ways to trigger review and [documented both in the merged guide update](https://github.com/langchain-ai/docs/pull/9375).
+**LangChain** · Omitting `recursive` bypassed human review even though the tool defaulted to `True`. I tested two ways to trigger review. [LangChain merged both examples](https://github.com/langchain-ai/docs/pull/9375).
 
-**At least 23 merged PRs across OpenAI repositories** · [1 I authored](https://github.com/openai/codex-security/pull/4318), [15 that credit my work](https://github.com/search?q=org%3Aopenai+is%3Apr+is%3Amerged+mentions%3ALucaFrancoAtlas&type=pullrequests) and 7 more that fixed issues I reported. [One maintainer](https://github.com/openai/openai-agents-python/pull/6616) thanked me for “the reproducer, patch and tests”.
+**23+ merged OpenAI PRs** · [One I authored](https://github.com/openai/codex-security/pull/4318), [15 that credit my work](https://github.com/search?q=org%3Aopenai+is%3Apr+is%3Amerged+mentions%3ALucaFrancoAtlas&type=pullrequests) and seven more that fixed issues I reported.
 
 <details>
-<summary><strong>More reliability work · SaveSlot, Guardrails, trading systems and ongoing contributions</strong></summary>
+<summary><strong>More fixes and submitted patches</strong></summary>
 
-**SaveSlot · Retrying a refused confirmation**  
-SaveSlot refused a confirmation because the item had changed. **Repeating the same request could approve content the person had never seen.** The maintainers cited [my report](https://github.com/fluxvita/saveslot/discussions/1547) in their [design decision](https://github.com/fluxvita/saveslot/pull/1550) and [merged the fix with regression tests](https://github.com/fluxvita/saveslot/pull/1611).
+[An OpenAI maintainer](https://github.com/openai/openai-agents-python/pull/6616) thanked me for “the reproducer, patch and tests”.
 
-**Guardrails · Measuring detection across conversation turns**  
-I ran the same four simulated conversations twice. Adding a second check cut the first check’s measured recall **from 2/2 to 1/2** because the evaluator stopped both checks as soon as either triggered. OpenAI [fixed the evaluator](https://github.com/openai/openai-guardrails-python/pull/190) after [my report](https://github.com/openai/openai-guardrails-python/issues/168).
+**SaveSlot** · Retrying a refused confirmation could approve content the user had never seen. [My report](https://github.com/fluxvita/saveslot/discussions/1547) → [design decision](https://github.com/fluxvita/saveslot/pull/1550) → [merged fix and tests](https://github.com/fluxvita/saveslot/pull/1611).
+
+**OpenAI Guardrails** · Adding a second check cut measured recall from **2/2 to 1/2** because either check could stop both. [My report](https://github.com/openai/openai-guardrails-python/issues/168) → [evaluator fix](https://github.com/openai/openai-guardrails-python/pull/190).
 
 | Project | Failure | Report → fix |
 | --- | --- | --- |
@@ -74,24 +71,18 @@ Some credits use my former handle, `lucafranco1994pot-cloud`. Maintainers wrote 
 
 ## Security reports
 
+**OpenAI Agents SDK** · I rejected one call and chose “always approve” for another call to the same tool. **The rejected call ran on resume.** OpenAI credited [my report](https://github.com/openai/openai-agents-python/issues/6072) in the [Python](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1) releases.
+
 **Gainium** credited me in four published advisories, including [Critical · unauthorized container control](https://github.com/Gainium/admin-sh/security/advisories/GHSA-wp4p-m9mw-hj3x) and [High · cross-account access](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-xmj2-6j58-3fhp).
 
-**OpenAI Agents SDK · Python and JavaScript**  
-I rejected a tool call, then chose “always approve” for a different call to the same tool. **The rejected call ran when the agent resumed.** OpenAI credited [my report](https://github.com/openai/openai-agents-python/issues/6072) in the release notes for [Python 0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript 0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1).
-
 <details>
-<summary><strong>OpenAI Guardrails and the four Gainium advisories</strong></summary>
+<summary><strong>OpenAI Guardrails and Gainium findings</strong></summary>
 
-**OpenAI Guardrails · URL validation**  
-The filter could approve a URL that another parser read as a different destination. OpenAI [credited my private report in the merged fix](https://github.com/openai/openai-guardrails-python/pull/184), which checks both the original and normalized URL.
+**OpenAI Guardrails** · Two parsers disagreed on a URL’s destination. OpenAI [credited my report in the fix](https://github.com/openai/openai-guardrails-python/pull/184).
 
-**Gainium · Critical · Unauthorized container control**  
-After a password reset in my local test, Gainium’s main API rejected the old session, but its admin service still accepted it. Self-hosted installations using the old sample secret also allowed container control without an account. Gainium [credited me as the reporter](https://github.com/Gainium/admin-sh/security/advisories/GHSA-wp4p-m9mw-hj3x) and fixed both cases in `admin-sh` 1.4.6 and the updated Docker configuration.
+**Gainium** · After a password reset, the admin service still accepted a session the main API rejected. In another local test, Alice could read two other accounts’ hedge deals.
 
-**Gainium · High · Cross-account access**  
-In a local test with three fictional accounts, **I signed in as Alice and could read Bob’s and Carol’s hedge deals.** Gainium fixed the issue in 1.159.22 and [credited me as the reporter](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-xmj2-6j58-3fhp).
-
-**Gainium** · Two earlier advisories cover [restricted keys changing other bots’ settings](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) and [read-only keys exposing webhook identifiers](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv). Both are rated Moderate.
+Two further advisories cover [restricted keys changing other bots’ settings](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) and [read-only keys exposing webhook identifiers](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv).
 
 </details>
 
@@ -112,28 +103,28 @@ Could these be the same code with the bits rearranged? I used Python to count pa
 
 </details>
 
-### Google DeepMind · `research open` → `research solved`
+**Google DeepMind · `research open` → `research solved`**  
+I reported [two counterexamples](https://github.com/google-deepmind/formal-conjectures/issues/8191) to a prime-counting conjecture. [WorldianAI’s merged Lean proof](https://github.com/google-deepmind/formal-conjectures/pull/8225) used `n = 14` to [disprove it](https://github.com/google-deepmind/formal-conjectures/pull/8225/files).
 
-I reported [`n = 14` and `n = 286`](https://github.com/google-deepmind/formal-conjectures/issues/8191) as counterexamples to a prime-counting conjecture in *Formal Conjectures*. A reviewer [checked all eight cases at `n = 14` independently](https://github.com/google-deepmind/formal-conjectures/pull/8225#pullrequestreview-6042882912). [WorldianAI’s merged Lean proof](https://github.com/google-deepmind/formal-conjectures/pull/8225) used that single counterexample to [disprove the conjecture](https://github.com/google-deepmind/formal-conjectures/pull/8225/files).
+**Leaps in Bounds** · My two merged submissions cover [a Lean proof of H(50) ≥ 246](https://github.com/daniel-munro/leaps-in-bounds/pull/947) and [exact certificates for four known Heilbronn lower bounds](https://github.com/daniel-munro/leaps-in-bounds/pull/1129).
 
-### Leaps in Bounds · A Lean proof of H(50) ≥ 246
+<details>
+<summary><strong>Proof checks, Conway’s 99-graph and fair division</strong></summary>
 
-Every admissible set of 50 integers spans at least 246 from smallest to largest. I contributed a [formal proof of this known bound](https://github.com/daniel-munro/leaps-in-bounds/pull/947). A Claude agent working within ATLAS (now LLAtlas) wrote the proof, and the Lean kernel checked all 12,423 branches of the search. The project merged the [certificate](https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/admissible-tuple/admissible-tuple-50-lower-246.yml) on 27 December 2026.
+**Formal Conjectures** · A reviewer [independently checked all eight cases](https://github.com/google-deepmind/formal-conjectures/pull/8225#pullrequestreview-6042882912) at `n = 14`. My second counterexample was `n = 286`.
 
-### Conway’s 99-graph · Partial result
+**Leaps in Bounds** · Claude wrote the proof of the known bound H(50) ≥ 246 within ATLAS (now LLAtlas). Lean checked all **12,423 branches**. [Merged certificate](https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/admissible-tuple/admissible-tuple-50-lower-246.yml). For Heilbronn, Codex reconstructed exact coordinates that attain the four bounds.
 
-In a hypothetical 99-graph, call two disjoint triangles partners if three edges connect them. I showed that if every triangle in a nonempty group has at least nine partners in that group, the group contains **at least 49 triangles**. [The project merged the argument](https://github.com/1337isnot1337/solved-conjectures/pull/2918). Whether the graph exists remains open.
+**Conway’s 99-graph** · In a hypothetical 99-graph, call two disjoint triangles partners if three edges connect them. I showed that if every triangle in a nonempty group has at least nine partners in that group, the group contains **at least 49 triangles**. [The project merged the argument](https://github.com/1337isnot1337/solved-conjectures/pull/2918). Whether the graph exists remains open.
 
-### Fair division · Research draft
-
-How many questions does it take to divide goods fairly if each person values all goods at their personal maximum with at most two exceptions? My [EFX draft and reproducible checks](https://github.com/LucaFrancoAtlas/efx-few-queries) give a proposed minimum of **2n − 2 yes/no questions** in one round for 2n + 1 goods and n ≥ 4 people. The draft has not been peer reviewed.
+**Fair division** · My [EFX draft and checks](https://github.com/LucaFrancoAtlas/efx-few-queries) propose a minimum of **2n − 2 yes/no questions** in one round for n ≥ 4 people and 2n + 1 goods, with at most two goods below each person’s maximum value. The draft has not been peer reviewed.
 
 [More research notes and checks](https://github.com/LucaFrancoAtlas/mathematical-research) · Cycles in cubes, hypercube density and prime divisors after squares
 
+</details>
+
 ## Work with me
 
-**What must your agent never do, even on a retry?** I’ll test one workflow against one rule and give you a check you can rerun. If it fails, you’ll get a minimal example alongside a passing control.
+**What must your agent never do, even on a retry?** I’ll turn that rule into a repeatable test. If it fails, you’ll get a minimal example and a passing control.
 
-**Private or job-related?** Email me at the address in my profile sidebar.
-
-[Start a public project inquiry](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) · Please leave out confidential details.
+For jobs or private inquiries, use the email in my profile sidebar. [Start a public inquiry](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) without confidential details.
