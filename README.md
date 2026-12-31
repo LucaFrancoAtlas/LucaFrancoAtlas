@@ -2,11 +2,9 @@
 
 I test how AI agents handle retries, crashes and approvals. In mathematics, I look for counterexamples and check proofs in Lean.
 
-I’m a self-taught researcher working at the intersection of AI, software verification and mathematics. I began my independent research in September 2026.
+I develop LLAtlas in natural language and direct AI systems to translate my ideas into executable code and run tests. I design the verification methods, challenge the results and decide which findings are ready to submit.
 
-I design **LLAtlas**, my verification framework, in plain language. I direct AI to write code and run tests, then challenge the results and decide what to submit.
-
-Nuremberg region, Germany  
+Self-taught · Independent research since September 2026 · Nuremberg region, Germany  
 **Open to work** in AI red teaming, agent testing and conversational AI design, including paid pilots.
 
 [Software](#software) · [Security reports](#security-reports) · [Mathematics](#mathematics) · [Work with me](#work-with-me)
