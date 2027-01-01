@@ -38,12 +38,18 @@ First report 23 Dec 2026 at 05:41:07 UTC · Last merge 24 Dec 2026 at 05:04:57 U
 
 **OpenAI Codex Security** · In 223 simulated scan interruptions, [my merged patch](https://github.com/openai/codex-security/pull/4318) reduced missed findings from **17 to zero**.
 
+**LiteLLM** · Adding a description to a nested field could make OpenAI and Azure OpenAI reject the request. [LiteLLM adopted my design](https://github.com/BerriAI/litellm/pull/63010) to keep strict validation and limit the change to affected providers. I’m a [co-author of the merged commit](https://github.com/BerriAI/litellm/commit/c36c0671d0dac6c8ed4f8d2de7f6ffd0f490644e).
+
+**Dask** · In my test, Dask silently reused the result of `d + x` for `d + x.T`. [My merged patch](https://github.com/dask/dask/pull/13036) accounts for memory order so Dask can tell the array and its transpose apart.
+
+**OpenAI Agents SDK** · In [my test](https://github.com/openai/openai-agents-python/issues/7128), the reviewer saw `dryRun=true` but the Python function received `dry_run=False`. OpenAI [added a preview](https://github.com/openai/openai-agents-python/pull/7133) so reviewers can compare both values before approving supported calls.
+
 **LangChain** · Omitting `recursive` bypassed human review even though the tool defaulted to `True`. I tested two ways to trigger review. [LangChain merged both examples](https://github.com/langchain-ai/docs/pull/9375).
 
-**23+ merged OpenAI PRs** · [One I authored](https://github.com/openai/codex-security/pull/4318), [15 that credit my work](https://github.com/search?q=org%3Aopenai+is%3Apr+is%3Amerged+mentions%3ALucaFrancoAtlas&type=pullrequests) and seven more that fixed issues I reported.
+**My role in 27 merged OpenAI pull requests** · I [authored one](https://github.com/openai/codex-security/pull/4318). Maintainers [credited me in 15 others](https://github.com/search?q=org%3Aopenai+is%3Apr+is%3Amerged+mentions%3ALucaFrancoAtlas&type=pullrequests) and addressed my reports or questions in 11 more.
 
 <details>
-<summary><strong>More fixes and submitted patches</strong></summary>
+<summary><strong>More fixes and documentation</strong></summary>
 
 [An OpenAI maintainer](https://github.com/openai/openai-agents-python/pull/6616) thanked me for “the reproducer, patch and tests”.
 
@@ -51,8 +57,10 @@ First report 23 Dec 2026 at 05:41:07 UTC · Last merge 24 Dec 2026 at 05:04:57 U
 
 **OpenAI Guardrails** · Adding a second check cut measured recall from **2/2 to 1/2** because either check could stop both. [My report](https://github.com/openai/openai-guardrails-python/issues/168) → [evaluator fix](https://github.com/openai/openai-guardrails-python/pull/190).
 
-| Project | Failure | Report → fix |
+| Project | What I reported | Report → change |
 | --- | --- | --- |
+| Agents SDK | A session could delete a message before checking whether it could decode it. | [#7157](https://github.com/openai/openai-agents-python/issues/7157) → [#7160](https://github.com/openai/openai-agents-python/pull/7160) (custom decoder only) |
+| Agents SDK | Starting a second run while approval was pending could separate a tool call from its result. | [#6629](https://github.com/openai/openai-agents-python/issues/6629) → [guide #6656](https://github.com/openai/openai-agents-python/pull/6656) |
 | Agents SDK | A blocked tool kept asking for approval. | [#6572](https://github.com/openai/openai-agents-python/issues/6572) → [#6616](https://github.com/openai/openai-agents-python/pull/6616) |
 | Agents SDK | One null entry hid earlier session history. | [#6423](https://github.com/openai/openai-agents-python/issues/6423) → [#6449](https://github.com/openai/openai-agents-python/pull/6449) |
 | Agents SDK | Two agents used 10 and 200 tokens. Each showed 210. | [#6314](https://github.com/openai/openai-agents-python/issues/6314) → [#6323](https://github.com/openai/openai-agents-python/pull/6323) |
@@ -61,15 +69,28 @@ First report 23 Dec 2026 at 05:41:07 UTC · Last merge 24 Dec 2026 at 05:04:57 U
 | ib_async | A live order appeared cancelled. | [#259](https://github.com/ib-api-reloaded/ib_async/issues/259) → [e095e9b](https://github.com/ib-api-reloaded/ib_async/commit/e095e9b9f24f041ecf56a1aac73a6d5e1d233623) |
 | Gainium | A bot could stop with its position still open. | [#21](https://github.com/Gainium/main-app-sh/issues/21) → [89570d8](https://github.com/Gainium/main-app-sh/commit/89570d8754c1d76a0271ab166c39e5d59c313c63) |
 
-**Submitted patches** · [crewAI memory updates](https://github.com/crewAIInc/crewAI/pull/11748) · [Redis async retries](https://github.com/redis/redis-py/pull/4888) · [Lark parser crash](https://github.com/lark-parser/lark/pull/1793) · [Narwhals Arrow conversion](https://github.com/narwhals-dev/narwhals/pull/4328)
-
 Some credits use my former handle, `lucafranco1994pot-cloud`. Maintainers wrote the final fixes unless otherwise credited.
+
+</details>
+
+<details>
+<summary><strong>Submitted for review · Microsoft Research Z3, CrewAI, LlamaIndex and CPython</strong></summary>
+
+**Z3 (Microsoft Research)** · I submitted two patches with regression tests for quantifier elimination. [One formula](https://github.com/Z3Prover/z3/pull/12583) simplified to `true` even though the variable had to equal 1. [Another](https://github.com/Z3Prover/z3/pull/12584) admitted odd numbers even though the input had to be even.
+
+**CrewAI** · I proposed changes to [LanceDB updates](https://github.com/crewAIInc/crewAI/pull/11748) and [memory consolidation](https://github.com/crewAIInc/crewAI/pull/11768) to preserve existing memories when a write fails. In [four failure tests for Liquid Memory](https://github.com/SAWM-io/liquid-memory/pull/10), retrying the same plan with the consolidation patch stored one entry each time. Starting a new plan could still create a duplicate.
+
+**LlamaIndex** · If an embedding request times out, the old document can disappear from the index. [My patch](https://github.com/run-llama/llama_index/pull/25240) prepares the replacement before deleting the original.
+
+**CPython** · I checked 102,481 file positions across 14 encodings for [my proposal to support `tell()` while reading a file line by line](https://github.com/python/cpython/pull/165123).
+
+[Redis async retries](https://github.com/redis/redis-py/pull/4888) · [Lark parser crash](https://github.com/lark-parser/lark/pull/1793) · [Narwhals Arrow conversion](https://github.com/narwhals-dev/narwhals/pull/4328)
 
 </details>
 
 ## Security reports
 
-**OpenAI Agents SDK** · I rejected one call and chose “always approve” for another call to the same tool. **The rejected call ran on resume.** OpenAI credited [my report](https://github.com/openai/openai-agents-python/issues/6072) in the [Python](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1) releases.
+**OpenAI Agents SDK** · I rejected one call and chose “always approve” for another call to the same tool. **The rejected call ran on resume.** OpenAI [fixed the Python behavior](https://github.com/openai/openai-agents-python/pull/6237) and credited [my report](https://github.com/openai/openai-agents-python/issues/6072) in the [Python](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1) releases.
 
 **Gainium** credited me in four published advisories, including [Critical · unauthorized container control](https://github.com/Gainium/admin-sh/security/advisories/GHSA-wp4p-m9mw-hj3x) and [High · cross-account access](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-xmj2-6j58-3fhp).
 
@@ -107,7 +128,9 @@ I reported [two counterexamples](https://github.com/google-deepmind/formal-conje
 **Leaps in Bounds** · My two merged submissions cover [a Lean proof of H(50) ≥ 246](https://github.com/daniel-munro/leaps-in-bounds/pull/947) and [exact certificates for four known Heilbronn lower bounds](https://github.com/daniel-munro/leaps-in-bounds/pull/1129).
 
 <details>
-<summary><strong>Proof checks, Conway’s 99-graph and fair division</strong></summary>
+<summary><strong>24-disc coverings, proof checks, Conway’s 99-graph and fair division</strong></summary>
+
+**24-disc coverings** · Building on the project’s proof of the optimal radius, I [submitted a Lean classification of all optimal layouts](https://github.com/matrixfang/disk-covering/pull/1) for review. Up to rotation and relabelling, 23 centres are fixed. The last disc can move as long as it covers five specific points.
 
 **Formal Conjectures** · A reviewer [independently checked all eight cases](https://github.com/google-deepmind/formal-conjectures/pull/8225#pullrequestreview-6042882912) at `n = 14`. My second counterexample was `n = 286`.
 
