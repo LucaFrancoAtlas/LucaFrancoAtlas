@@ -2,9 +2,10 @@
 
 I look for silent failures in software. In one offline test, a retry succeeded and [a mock payment went through twice](https://github.com/openai/openai-agents-python/issues/6974). In a trading simulation, [an active order appeared cancelled](https://github.com/ib-api-reloaded/ib_async/issues/259).
 
-**I’d love to help with more open source projects.** I’m also open to entry-level roles in software testing, AI evaluation, technical support and documentation. [Work with me](#work-with-me)
+**I’d love to help with more open source projects.** I’m open to entry-level roles in software testing, AI evaluation, technical support or documentation. [Get in touch](#work-with-me)
 
-I’m self-taught and based near Nuremberg, Germany. I started independent research in September 2026. I design tests in plain language, use AI to write and run code, and check the results before submitting them. I call this approach **LLAtlas**.
+Self-taught · Nuremberg region, Germany · Independent research with **LLAtlas** since September 2026  
+I design the tests, use AI to write and run code, and check the results.
 
 [Project feedback](#project-feedback) · [Software](#software) · [Security reports](#security-reports) · [Mathematics](#mathematics)
 
@@ -14,19 +15,19 @@ I’m self-taught and based near Nuremberg, Germany. I started independent resea
 
 > “Thanks to **Luca Franco** for disclosing the risk of running a previously rejected tool call after a change to the tool's approval default.”
 
-**Narwhals** · [Maintainer Francesco Bruzzesi](https://github.com/FBruzzesi/FBruzzesi/blob/main/README.md#L12) singled out an edge case in [his review of my Arrow export fix](https://github.com/narwhals-dev/narwhals/pull/4328#pullrequestreview-6394988536).
+**Narwhals** · [Maintainer Francesco Bruzzesi](https://github.com/FBruzzesi/FBruzzesi/blob/main/README.md#L12) on [my Arrow export fix](https://github.com/narwhals-dev/narwhals/pull/4328#pullrequestreview-6394988536).
 
 > “Thanks a lot @LucaFrancoAtlas for the fix, and for checking what happens to a frame with no columns 🙏🏼”
 
-**LiteLLM** · [kenneth-berri](https://github.com/BerriAI/litellm/issues/62539#issuecomment-8314244002) tested my examples live and merged two fixes. I’m credited as co-author on both, one for [chat responses](https://github.com/BerriAI/litellm/commit/c36c0671d0dac6c8ed4f8d2de7f6ffd0f490644e) and one for [tools and the Responses API](https://github.com/BerriAI/litellm/commit/6e39f0594e89a4b0e60469220a1f0bbb60b97ae5).
+**LiteLLM** · [kenneth-berri](https://github.com/BerriAI/litellm/issues/62539#issuecomment-8314244002) credited me as co-author on fixes for [chat responses](https://github.com/BerriAI/litellm/commit/c36c0671d0dac6c8ed4f8d2de7f6ffd0f490644e) and [tools and the Responses API](https://github.com/BerriAI/litellm/commit/6e39f0594e89a4b0e60469220a1f0bbb60b97ae5).
 
 > “It is your patch without the Azure o-series part, and you are credited as co-author on the commit again. Thank you for the patch and the tests.”
 
-**ib_async** · [Maintainer Matt Stancliff](https://github.com/ib-api-reloaded/ib_async/blob/main/README.md#L774) thanked me for [checking when an order was still active](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7181880422). [My follow-up](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7184422735) led to [three more corrections](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7195794796).
+**ib_async** · [Maintainer Matt Stancliff](https://github.com/ib-api-reloaded/ib_async/blob/main/README.md#L774) on [my order status tests](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7181880422). [My follow-up](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7184422735) led to [three more corrections](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7195794796).
 
 > “Thanks for the systematic comparison.”
 
-**CrewAI** · In a local test, [crazysoftwarecoder](https://github.com/crewAIInc/crewAI/pull/11057#issuecomment-8302643071) confirmed that my patch reduced the number of bookings per call **from six to one**. Their [pull request](https://github.com/crewAIInc/crewAI/pull/11057) credits both patches.
+**CrewAI** · [crazysoftwarecoder](https://github.com/crewAIInc/crewAI/pull/11057#issuecomment-8302643071) tested my patch locally. Bookings per call fell **from six to one**. Their [pull request](https://github.com/crewAIInc/crewAI/pull/11057) credits both patches.
 
 > “Thanks to Luca Franco for the reproduction, proposed patch and regression cases and the follow-up patch and tests.”
 
@@ -51,14 +52,14 @@ I’m self-taught and based near Nuremberg, Germany. I started independent resea
 
 - **Gainium** · [aressanch](https://github.com/Gainium/exchange-connector-sh/issues/7#issuecomment-6486327493) wrote “Thanks. The offline reproduction with the real functions made this quick to confirm.” Gainium added all four of my cases to its tests and [deployed the fix](https://github.com/Gainium/exchange-connector-sh/commit/7d45d32df774f78ad58e8329258a44db7f59013d) for missing partial fills.
 - **CCXT** · [cryptotestor](https://github.com/ccxt/ccxt/issues/31363#issuecomment-7168431959) wrote “Thanks for the detailed report and the offline repro” after confirming that Kraken Futures fills could be counted twice. [The fix](https://github.com/ccxt/ccxt/pull/31364) was part of a [merged batch](https://github.com/ccxt/ccxt/pull/31479).
-- **ib_async** · The 3.0.0 changelog thanks me under my former username, `lucafranco1994pot-cloud`, in four entries covering [missing values](https://github.com/ib-api-reloaded/ib_async/blob/d16cfd66c89365a9eed46fab240835e99b94d253/docs/changelog.rst#L584-L591), [two kinds of refused requests](https://github.com/ib-api-reloaded/ib_async/blob/d16cfd66c89365a9eed46fab240835e99b94d253/docs/changelog.rst#L756-L781) and [order status](https://github.com/ib-api-reloaded/ib_async/blob/d16cfd66c89365a9eed46fab240835e99b94d253/docs/changelog.rst#L815-L829).
+- **ib_async** · The 3.0.0 changelog thanks me under my former username in four entries covering [missing values](https://github.com/ib-api-reloaded/ib_async/blob/d16cfd66c89365a9eed46fab240835e99b94d253/docs/changelog.rst#L584-L591), [two kinds of refused requests](https://github.com/ib-api-reloaded/ib_async/blob/d16cfd66c89365a9eed46fab240835e99b94d253/docs/changelog.rst#L756-L781) and [order status](https://github.com/ib-api-reloaded/ib_async/blob/d16cfd66c89365a9eed46fab240835e99b94d253/docs/changelog.rst#L815-L829).
 
 </details>
 
 <details>
 <summary><strong>15 merged OpenAI pull requests that thank me by username</strong></summary>
 
-I’ve linked 15 pull requests whose authors thanked me in the description, sometimes alongside other contributors. Six use my earlier GitHub name, `lucafranco1994pot-cloud`.
+Some of these acknowledgements are shared with other contributors. Six use my former username.
 
 **Agents SDK for Python** · [markstuart-oai](https://github.com/openai/openai-agents-python/pull/6616) on repeated approval prompts for a payment
 
@@ -88,13 +89,15 @@ I [shared an offline comparison](https://github.com/openai/openai-agents-python/
 ## Software
 
 **Z3 · Microsoft Research**  
-Z3 merged two of my fixes for wrong answers in its logic solver. [One formula](https://github.com/Z3Prover/z3/pull/12583) came back as always true even though the variable had to equal 1. In my tests on 672 related formulas, wrong answers fell from **134 to 0**. [The other fix](https://github.com/Z3Prover/z3/pull/12584) ruled out odd numbers where only even numbers were possible.
+Z3 merged two of my fixes. [The first](https://github.com/Z3Prover/z3/pull/12583) cut wrong answers **from 134 to 0** in my tests on 672 related formulas. [The other fix](https://github.com/Z3Prover/z3/pull/12584) ruled out odd numbers where only even numbers were possible.
 
 **OpenAI Agents SDK · Five fixes in one release**  
-I reported five bugs on 23 December 2026. The maintainers merged all five fixes within 24 hours of the first report and shipped them in [Python v0.30.0](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0). In [the mock payment test](https://github.com/openai/openai-agents-python/issues/6974), the second charge happened only when an email also needed approval. [The fix](https://github.com/openai/openai-agents-python/pull/6976) preserved the first payment’s result across retries.
+I reported five bugs in December 2026. Maintainers merged all five fixes within 24 hours of my first report. They shipped together in [Python v0.30.0](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0).
 
 <details>
 <summary><strong>All five reports and fixes</strong></summary>
+
+In [the mock payment test](https://github.com/openai/openai-agents-python/issues/6974), the second charge happened only when an email also needed approval. [The fix](https://github.com/openai/openai-agents-python/pull/6976) preserved the first payment’s result across retries.
 
 | What went wrong | Report → fix |
 | --- | --- |
@@ -109,7 +112,7 @@ First report 23 Dec 2026 at 05:41:07 UTC · Last merge 24 Dec 2026 at 05:04:57 U
 </details>
 
 **LangChain · Documentation**  
-A missing argument could cause an agent to skip human review even though the tool used `True` by default. I tested two ways to catch that case. [LangChain merged both examples](https://github.com/langchain-ai/docs/pull/9375).
+I tested two ways to keep human review in place when an agent omits an argument. [LangChain merged both examples](https://github.com/langchain-ai/docs/pull/9375).
 
 <details>
 <summary><strong>More fixes and project work</strong> · OpenAI, Dask, LiteLLM, CrewAI, LlamaIndex and Python</summary>
@@ -158,12 +161,12 @@ The other three Gainium advisories cover [container access](https://github.com/G
 **How many 18-bit words can you choose if each has five ones and every pair differs in at least six places?**  
 I published a [Lean 4 proof of A(18,6,5) = 69](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/tree/main/lean-proof-2027-01-02) after [yaosio’s earlier computational proof](https://github.com/lefttosolve2/open-math-agents/issues/357150). My [build log](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/lean-proof-2027-01-02/logs/full-rebuild-2027-01-02.txt) covers all 82 classes. I’m still looking for [an independent rebuild and expert review](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1#issuecomment-8305134002).
 
+<details>
+<summary><strong>Independent checks, three different codes and related bounds</strong></summary>
+
 [PRSadmin](https://github.com/PRSadmin) [wrote](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1#issuecomment-8225325076) “Thank you for the careful reply, and for taking both remarks.” I later checked [their independent implementation](https://github.com/PRSadmin/a18-6-5-verification) of my earlier search and found an indexing error that ruled out too many cases. [Their correction](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1#issuecomment-8229671811) explains what went wrong.
 
 > “Luca found a bug in the second implementation we published, and it is real.”
-
-<details>
-<summary><strong>Three different 69-word codes and related bounds</strong></summary>
 
 I also checked [three different 69-word codes](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/6cce676feeed5dfdbc2700aa84098d166953c10b/audit-2026-12-21/Hamming69.lean) in Lean. Could they be the same code with the bits rearranged? I used Python to count pairs that differ in exactly six positions. The three counts were **1,253, 1,264 and 1,258**. Rearranging the coordinates preserves that count, so no two of the codes are equivalent under a coordinate permutation.
 
@@ -197,6 +200,6 @@ I reported [two counterexamples](https://github.com/google-deepmind/formal-conje
 
 ## Work with me
 
-Have a bug that’s hard to reproduce, an AI workflow that needs testing or a setup guide that could use a fresh pair of eyes? I’m interested in open source projects, small paid pilots and longer-term collaborations.
+I can reproduce a bug, test an AI workflow or check a setup guide. I’m open to small paid pilots and longer-term projects.
 
-[Start a project conversation](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) or use the email in my profile if it’s visible to you. Please keep private details out of public issues.
+[Open a public project inquiry](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry). For private inquiries, sign in to GitHub and use the email shown on my profile.
