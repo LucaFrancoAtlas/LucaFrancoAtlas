@@ -1,26 +1,100 @@
-# Luca Franco · Software verification
+# Luca Franco · Software testing and verification
 
-I test how AI agents handle retries, crashes and approvals. In mathematics, I look for counterexamples and check proofs in Lean.
+I look for silent failures in software. In one offline test, a retry succeeded and [a mock payment went through twice](https://github.com/openai/openai-agents-python/issues/6974). In a trading simulation, [an active order appeared cancelled](https://github.com/ib-api-reloaded/ib_async/issues/259).
 
-I develop LLAtlas in natural language and direct AI systems to translate my ideas into executable code and run tests. I design the verification methods, challenge the results and decide which findings are ready to submit.
+**I’d love to help with more open source projects.** I’m also open to entry-level roles in software testing, AI evaluation, technical support and documentation. [Work with me](#work-with-me)
 
-Self-taught · Independent research since September 2026 · Nuremberg region, Germany  
-**I’d love to contribute to more projects.** I’m also open to **entry-level roles** in software testing, AI evaluation, technical support or documentation.
+I’m self-taught and based near Nuremberg, Germany. I started independent research in September 2026. I design tests in plain language, use AI to write and run code, and check the results before submitting them. I call this approach **LLAtlas**.
 
-[Software](#software) · [Security reports](#security-reports) · [Mathematics](#mathematics) · [Work with me](#work-with-me)
+[Project feedback](#project-feedback) · [Software](#software) · [Security reports](#security-reports) · [Mathematics](#mathematics)
 
-## Five reports. Five fixes. One OpenAI release.
+## Project feedback
 
-On 23 December 2026, I reported [five bugs](https://github.com/openai/openai-agents-python/issues?q=is%3Aissue%20author%3ALucaFrancoAtlas%20created%3A2026-12-23) in the OpenAI Agents SDK for Python. Maintainers merged all five fixes **within 24 hours of my first report**. They shipped together in [v0.30.0](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0).
+**OpenAI Agents SDK** · The [Python](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript](https://github.com/openai/openai-agents-js/releases/tag/%40openai/agents%400.23.1) releases both list [my report](https://github.com/openai/openai-agents-python/issues/6072) under **Special thanks**.
 
-> **The retry succeeded. My mock payment tool ran twice.**
->
-> In two offline tests, I forced the same save to fail. The payment tool ran once on its own. When an email also needed approval, the model could no longer see the first payment on retry, so it requested a second one.
->
-> [Read my report](https://github.com/openai/openai-agents-python/issues/6974) · [See the fix](https://github.com/openai/openai-agents-python/pull/6976)
+> “Thanks to **Luca Franco** for disclosing the risk of running a previously rejected tool call after a change to the tool's approval default.”
+
+**Narwhals** · [Maintainer Francesco Bruzzesi](https://github.com/FBruzzesi/FBruzzesi/blob/main/README.md#L12) singled out an edge case in [his review of my Arrow export fix](https://github.com/narwhals-dev/narwhals/pull/4328#pullrequestreview-6394988536).
+
+> “Thanks a lot @LucaFrancoAtlas for the fix, and for checking what happens to a frame with no columns 🙏🏼”
+
+**LiteLLM** · [kenneth-berri](https://github.com/BerriAI/litellm/issues/62539#issuecomment-8314244002) tested my examples live and merged two fixes. I’m credited as co-author on both, one for [chat responses](https://github.com/BerriAI/litellm/commit/c36c0671d0dac6c8ed4f8d2de7f6ffd0f490644e) and one for [tools and the Responses API](https://github.com/BerriAI/litellm/commit/6e39f0594e89a4b0e60469220a1f0bbb60b97ae5).
+
+> “It is your patch without the Azure o-series part, and you are credited as co-author on the commit again. Thank you for the patch and the tests.”
+
+**ib_async** · [Maintainer Matt Stancliff](https://github.com/ib-api-reloaded/ib_async/blob/main/README.md#L774) thanked me for [checking when an order was still active](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7181880422). [My follow-up](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7184422735) led to [three more corrections](https://github.com/ib-api-reloaded/ib_async/issues/259#issuecomment-7195794796).
+
+> “Thanks for the systematic comparison.”
+
+**CrewAI** · In a local test, [crazysoftwarecoder](https://github.com/crewAIInc/crewAI/pull/11057#issuecomment-8302643071) confirmed that my patch reduced the number of bookings per call **from six to one**. Their [pull request](https://github.com/crewAIInc/crewAI/pull/11057) credits both patches.
+
+> “Thanks to Luca Franco for the reproduction, proposed patch and regression cases and the follow-up patch and tests.”
 
 <details>
-<summary><strong>All five reports and the fixes that shipped</strong></summary>
+<summary><strong>More feedback on tests, reports and documentation</strong> · Google ADK, Dask, TypeORM, Liquid Memory and others</summary>
+
+### Data and developer tools
+
+- **Google ADK** · I showed that the Firestore memory service could silently skip text in languages such as Japanese and Arabic. [llalitkumarrr](https://github.com/google/adk-python/issues/8602#issuecomment-7766263607) wrote “Thanks for the detailed report and repro. We were able to reproduce this issue at our end.” [The patch author](https://github.com/google/adk-python/issues/8602#issuecomment-8007332763) also thanked both of us for checking search and planning tests.
+- **TypeORM** · I compared tests for PostgreSQL dates across time zones. [Pull request author farisbasha](https://github.com/typeorm/typeorm/pull/13137#issuecomment-7529114596) wrote “Thanks @LucaFrancoAtlas, this breakdown is really useful, especially the table showing which test catches which change.”
+- **Dask** · After feedback on memory use, I revised my fix so Dask could tell an array from its transpose without an extra copy. [crusaderky](https://github.com/dask/dask/pull/13036#pullrequestreview-6574774953) approved it with “LGTM. Thank you!” and [merged the patch](https://github.com/dask/dask/pull/13036).
+- **Narwhals** · My change keeps the pandas index from becoming an extra column in Arrow. [Francesco asked for a follow-up](https://github.com/narwhals-dev/narwhals/pull/4328#pullrequestreview-6513837662) on saving Parquet files and converting Dask tables. I [submitted it separately](https://github.com/narwhals-dev/narwhals/pull/4422).
+- **Temporal** · The person who reported a workflow failure couldn’t share production data. [kkdy21 thanked me](https://github.com/temporalio/sdk-python/issues/1976#issuecomment-6672437194) for a synthetic example they used to compare four SDK versions.
+
+### Agent memory and approvals
+
+- **Liquid Memory** · [ulookme invited me](https://github.com/crewAIInc/crewAI/pull/11768#issuecomment-8287235652) to compare retrying a failed plan with starting a new one. The [review of my merged report](https://github.com/SAWM-io/liquid-memory/pull/10#pullrequestreview-6586829660) begins “Thanks, Luca. We reproduced your table offline on macOS arm64 with Python 3.11.14 and LanceDB 0.42.1.” All three repeats agreed across 80 cases.
+- **SaveSlot** · [signalband replied](https://github.com/orgs/fluxvita/discussions/1547) “Thanks for the clear write-up.” My example showed how someone could approve a version they had never seen. The project [changed the rule](https://github.com/fluxvita/saveslot/pull/1550) and [merged a fix with tests](https://github.com/fluxvita/saveslot/pull/1611).
+- **Claude Agent SDK** · I checked what happens when cancellation interrupts a write. [sylvesterkaczmarek](https://github.com/anthropics/claude-agent-sdk-python/issues/1554#issuecomment-6978438212) replied “Thanks for the careful reproduction, and for linking this to #1289.”
+
+### Trading software
+
+- **Gainium** · [aressanch](https://github.com/Gainium/exchange-connector-sh/issues/7#issuecomment-6486327493) wrote “Thanks. The offline reproduction with the real functions made this quick to confirm.” Gainium added all four of my cases to its tests and [deployed the fix](https://github.com/Gainium/exchange-connector-sh/commit/7d45d32df774f78ad58e8329258a44db7f59013d) for missing partial fills.
+- **CCXT** · [cryptotestor](https://github.com/ccxt/ccxt/issues/31363#issuecomment-7168431959) wrote “Thanks for the detailed report and the offline repro” after confirming that Kraken Futures fills could be counted twice. [The fix](https://github.com/ccxt/ccxt/pull/31364) was part of a [merged batch](https://github.com/ccxt/ccxt/pull/31479).
+- **ib_async** · The 3.0.0 changelog thanks me under my former username, `lucafranco1994pot-cloud`, in four entries covering [missing values](https://github.com/ib-api-reloaded/ib_async/blob/d16cfd66c89365a9eed46fab240835e99b94d253/docs/changelog.rst#L584-L591), [two kinds of refused requests](https://github.com/ib-api-reloaded/ib_async/blob/d16cfd66c89365a9eed46fab240835e99b94d253/docs/changelog.rst#L756-L781) and [order status](https://github.com/ib-api-reloaded/ib_async/blob/d16cfd66c89365a9eed46fab240835e99b94d253/docs/changelog.rst#L815-L829).
+
+</details>
+
+<details>
+<summary><strong>15 merged OpenAI pull requests that thank me by username</strong></summary>
+
+I’ve linked 15 pull requests whose authors thanked me in the description, sometimes alongside other contributors. Six use my earlier GitHub name, `lucafranco1994pot-cloud`.
+
+**Agents SDK for Python** · [markstuart-oai](https://github.com/openai/openai-agents-python/pull/6616) on repeated approval prompts for a payment
+
+> “Thanks to @LucaFrancoAtlas for the reproducer, patch and tests and for clarifying which ID the app needs.”
+
+**Agents SDK for JavaScript** · [markstuart-oai](https://github.com/openai/openai-agents-js/pull/2877) on resuming a run after a booking succeeded
+
+> “Thanks to @LucaFrancoAtlas for the booking example and for checking both streamed and saved runs.”
+
+**OpenAI Guardrails** · [dhavalkapil-oai](https://github.com/openai/openai-guardrails-python/pull/184) on a report I submitted privately
+
+> “Thanks to @LucaFrancoAtlas for discovering and privately reporting this issue.”
+
+| What I contributed | Merged pull requests |
+| --- | --- |
+| Approval tests, booking example and private report | [#6616](https://github.com/openai/openai-agents-python/pull/6616) · [#2877](https://github.com/openai/openai-agents-js/pull/2877) · [#184](https://github.com/openai/openai-guardrails-python/pull/184) |
+| Tests and examples for session history and rejected inputs | [#6687](https://github.com/openai/openai-agents-python/pull/6687) · [#6569](https://github.com/openai/openai-agents-python/pull/6569) · [#6516](https://github.com/openai/openai-agents-python/pull/6516) · [#6490](https://github.com/openai/openai-agents-python/pull/6490) · [#6489](https://github.com/openai/openai-agents-python/pull/6489) · [#6449](https://github.com/openai/openai-agents-python/pull/6449) |
+| Usage diagnosis and a report about a lost rejection | [#6323](https://github.com/openai/openai-agents-python/pull/6323) · [#6298](https://github.com/openai/openai-agents-python/pull/6298) |
+| Patch comparisons, a mutation test and a missing cancellation case | [#6288](https://github.com/openai/openai-agents-python/pull/6288) · [#6276](https://github.com/openai/openai-agents-python/pull/6276) · [#6271](https://github.com/openai/openai-agents-python/pull/6271) · [#6258](https://github.com/openai/openai-agents-python/pull/6258) |
+
+I [shared an offline comparison](https://github.com/openai/openai-agents-python/issues/6628#issuecomment-7613911011) and explained what still needed a live test. [seratch](https://github.com/openai/openai-agents-python/issues/6628#issuecomment-7614037416), a [code owner](https://github.com/openai/openai-agents-python/blob/main/.github/CODEOWNERS) for the Python SDK, replied before [markstuart-oai confirmed the failure live](https://github.com/openai/openai-agents-python/issues/6628#issuecomment-7639859704).
+
+> “Thanks for putting together the A/B script and for being transparent about the limitations of the offline verification.”
+
+</details>
+
+## Software
+
+**Z3 · Microsoft Research**  
+Z3 merged two of my fixes for wrong answers in its logic solver. [One formula](https://github.com/Z3Prover/z3/pull/12583) came back as always true even though the variable had to equal 1. In my tests on 672 related formulas, wrong answers fell from **134 to 0**. [The other fix](https://github.com/Z3Prover/z3/pull/12584) ruled out odd numbers where only even numbers were possible.
+
+**OpenAI Agents SDK · Five fixes in one release**  
+I reported five bugs on 23 December 2026. The maintainers merged all five fixes within 24 hours of the first report and shipped them in [Python v0.30.0](https://github.com/openai/openai-agents-python/releases/tag/v0.30.0). In [the mock payment test](https://github.com/openai/openai-agents-python/issues/6974), the second charge happened only when an email also needed approval. [The fix](https://github.com/openai/openai-agents-python/pull/6976) preserved the first payment’s result across retries.
+
+<details>
+<summary><strong>All five reports and fixes</strong></summary>
 
 | What went wrong | Report → fix |
 | --- | --- |
@@ -34,96 +108,71 @@ First report 23 Dec 2026 at 05:41:07 UTC · Last merge 24 Dec 2026 at 05:04:57 U
 
 </details>
 
-## Software
+**LangChain · Documentation**  
+A missing argument could cause an agent to skip human review even though the tool used `True` by default. I tested two ways to catch that case. [LangChain merged both examples](https://github.com/langchain-ai/docs/pull/9375).
+
+<details>
+<summary><strong>More fixes and project work</strong> · OpenAI, Dask, LiteLLM, CrewAI, LlamaIndex and Python</summary>
 
 **OpenAI Codex Security** · In 223 simulated scan interruptions, [my merged patch](https://github.com/openai/codex-security/pull/4318) reduced missed findings from **17 to zero**.
 
-**LiteLLM** · Adding a description to a nested field could make OpenAI and Azure OpenAI reject the request. [LiteLLM adopted my design](https://github.com/BerriAI/litellm/pull/63010) to keep strict validation and limit the change to affected providers. I’m a [co-author of the merged commit](https://github.com/BerriAI/litellm/commit/c36c0671d0dac6c8ed4f8d2de7f6ffd0f490644e).
+**Dask** · In my test, Dask silently reused the result of `d + x` for `d + x.T`. [The fix](https://github.com/dask/dask/pull/13036) accounts for memory order.
 
-**Dask** · In my test, Dask silently reused the result of `d + x` for `d + x.T`. [My merged patch](https://github.com/dask/dask/pull/13036) accounts for memory order so Dask can tell the array and its transpose apart.
+**LiteLLM** · Adding a description to a nested field could make a valid request fail. The [first change](https://github.com/BerriAI/litellm/pull/63010) kept strict validation for chat response formats. The [second](https://github.com/BerriAI/litellm/pull/63098) extended it to tools and the Responses API. [Some cases remain open](https://github.com/BerriAI/litellm/issues/62539#issuecomment-8314244002), including Azure o-series deployments.
 
 **OpenAI Agents SDK** · In [my test](https://github.com/openai/openai-agents-python/issues/7128), the reviewer saw `dryRun=true` but the Python function received `dry_run=False`. OpenAI [added a preview](https://github.com/openai/openai-agents-python/pull/7133) so reviewers can compare both values before approving supported calls.
 
-**LangChain** · Omitting `recursive` bypassed human review even though the tool defaulted to `True`. I tested two ways to trigger review. [LangChain merged both examples](https://github.com/langchain-ai/docs/pull/9375).
-
-**My role in 27 merged OpenAI pull requests** · I [authored one](https://github.com/openai/codex-security/pull/4318). Maintainers [credited me in 15 others](https://github.com/search?q=org%3Aopenai+is%3Apr+is%3Amerged+mentions%3ALucaFrancoAtlas&type=pullrequests) and addressed my reports or questions in 11 more.
-
-<details>
-<summary><strong>More fixes and documentation</strong></summary>
-
-[An OpenAI maintainer](https://github.com/openai/openai-agents-python/pull/6616) thanked me for “the reproducer, patch and tests”.
-
-**SaveSlot** · Retrying a refused confirmation could approve content the user had never seen. [My report](https://github.com/fluxvita/saveslot/discussions/1547) → [design decision](https://github.com/fluxvita/saveslot/pull/1550) → [merged fix and tests](https://github.com/fluxvita/saveslot/pull/1611).
-
-**OpenAI Guardrails** · Adding a second check cut measured recall from **2/2 to 1/2** because either check could stop both. [My report](https://github.com/openai/openai-guardrails-python/issues/168) → [evaluator fix](https://github.com/openai/openai-guardrails-python/pull/190).
-
-| Project | What I reported | Report → change |
-| --- | --- | --- |
-| Agents SDK | A session could delete a message before checking whether it could decode it. | [#7157](https://github.com/openai/openai-agents-python/issues/7157) → [#7160](https://github.com/openai/openai-agents-python/pull/7160) (custom decoder only) |
-| Agents SDK | Starting a second run while approval was pending could separate a tool call from its result. | [#6629](https://github.com/openai/openai-agents-python/issues/6629) → [guide #6656](https://github.com/openai/openai-agents-python/pull/6656) |
-| Agents SDK | A blocked tool kept asking for approval. | [#6572](https://github.com/openai/openai-agents-python/issues/6572) → [#6616](https://github.com/openai/openai-agents-python/pull/6616) |
-| Agents SDK | One null entry hid earlier session history. | [#6423](https://github.com/openai/openai-agents-python/issues/6423) → [#6449](https://github.com/openai/openai-agents-python/pull/6449) |
-| Agents SDK | Two agents used 10 and 200 tokens. Each showed 210. | [#6314](https://github.com/openai/openai-agents-python/issues/6314) → [#6323](https://github.com/openai/openai-agents-python/pull/6323) |
-| Agents SDK | A failed safety check hid other completed results. | [#5567](https://github.com/openai/openai-agents-python/issues/5567) → [#5634](https://github.com/openai/openai-agents-python/pull/5634) |
-| CCXT | Kraken Futures fills were counted twice. | [#31363](https://github.com/ccxt/ccxt/issues/31363) → [#31364](https://github.com/ccxt/ccxt/pull/31364) → [#31479](https://github.com/ccxt/ccxt/pull/31479) |
-| ib_async | A live order appeared cancelled. | [#259](https://github.com/ib-api-reloaded/ib_async/issues/259) → [e095e9b](https://github.com/ib-api-reloaded/ib_async/commit/e095e9b9f24f041ecf56a1aac73a6d5e1d233623) |
-| Gainium | A bot could stop with its position still open. | [#21](https://github.com/Gainium/main-app-sh/issues/21) → [89570d8](https://github.com/Gainium/main-app-sh/commit/89570d8754c1d76a0271ab166c39e5d59c313c63) |
-
-Some credits use my former handle, `lucafranco1994pot-cloud`. Maintainers wrote the final fixes unless otherwise credited.
-
-</details>
-
-<details>
-<summary><strong>Submitted for review · Microsoft Research Z3, CrewAI, LlamaIndex and CPython</strong></summary>
-
-**Z3 (Microsoft Research)** · I submitted two patches with regression tests for quantifier elimination. [One formula](https://github.com/Z3Prover/z3/pull/12583) simplified to `true` even though the variable had to equal 1. [Another](https://github.com/Z3Prover/z3/pull/12584) admitted odd numbers even though the input had to be even.
+Other reports led to [guidance on overlapping runs](https://github.com/openai/openai-agents-python/pull/6656), [a fix for missing results from completed checks](https://github.com/openai/openai-agents-python/pull/5634) and [a fix for message deletion when a custom decoder fails](https://github.com/openai/openai-agents-python/pull/7160).
 
 **CrewAI** · I proposed changes to [LanceDB updates](https://github.com/crewAIInc/crewAI/pull/11748) and [memory consolidation](https://github.com/crewAIInc/crewAI/pull/11768) to preserve existing memories when a write fails. In [four failure tests for Liquid Memory](https://github.com/SAWM-io/liquid-memory/pull/10), retrying the same plan with the consolidation patch stored one entry each time. Starting a new plan could still create a duplicate.
 
 **LlamaIndex** · If an embedding request times out, the old document can disappear from the index. [My patch](https://github.com/run-llama/llama_index/pull/25240) prepares the replacement before deleting the original.
 
-**CPython** · I checked 102,481 file positions across 14 encodings for [my proposal to support `tell()` while reading a file line by line](https://github.com/python/cpython/pull/165123).
+**CPython** · I checked 102,481 file positions across 14 encodings for [a proposal to support `tell()` while reading line by line](https://github.com/python/cpython/pull/165123). The proposal closed without a merge.
 
-[Redis async retries](https://github.com/redis/redis-py/pull/4888) · [Lark parser crash](https://github.com/lark-parser/lark/pull/1793) · [Narwhals Arrow conversion](https://github.com/narwhals-dev/narwhals/pull/4328)
+**Redis** · On my [proposal for asynchronous retries](https://github.com/redis/redis-py/pull/4888), [project collaborator vladvildanov](https://github.com/redis/redis-py/pull/4888#issuecomment-8216590692) wrote “Hey @LucaFrancoAtlas, thank you for your contribution!”
+
+[Lark parser crash](https://github.com/lark-parser/lark/pull/1793) · [Narwhals Arrow conversion](https://github.com/narwhals-dev/narwhals/pull/4328)
 
 </details>
 
 ## Security reports
 
-**OpenAI Agents SDK** · I rejected one call and chose “always approve” for another call to the same tool. **The rejected call ran on resume.** OpenAI [fixed the Python behavior](https://github.com/openai/openai-agents-python/pull/6237) and credited [my report](https://github.com/openai/openai-agents-python/issues/6072) in the [Python](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) and [JavaScript](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.1) releases.
+**Gainium** credits me as the reporter on four published advisories, including [this one about read-only keys](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv).
 
-**Gainium** credited me in four published advisories, including [Critical · unauthorized container control](https://github.com/Gainium/admin-sh/security/advisories/GHSA-wp4p-m9mw-hj3x) and [High · cross-account access](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-xmj2-6j58-3fhp).
+> “Thanks to @LucaFrancoAtlas for the report and the suggested fix.”
 
 <details>
-<summary><strong>OpenAI Guardrails and Gainium findings</strong></summary>
+<summary><strong>Public reports and fixes at Gainium and OpenAI</strong></summary>
 
-**OpenAI Guardrails** · Two parsers disagreed on a URL’s destination. OpenAI [credited my report in the fix](https://github.com/openai/openai-guardrails-python/pull/184).
+The other three Gainium advisories cover [container access](https://github.com/Gainium/admin-sh/security/advisories/GHSA-wp4p-m9mw-hj3x), [cross-account access](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-xmj2-6j58-3fhp) and [the scope of restricted keys](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f).
 
-**Gainium** · After a password reset, the admin service still accepted a session the main API rejected. In another local test, Alice could read two other accounts’ hedge deals.
+**OpenAI Agents SDK** · I rejected one call and chose “always approve” for another call to the same tool. The rejected call ran on resume. [My report](https://github.com/openai/openai-agents-python/issues/6072) led to a [Python fix](https://github.com/openai/openai-agents-python/pull/6237), a [follow-up](https://github.com/openai/openai-agents-python/pull/6293) and a [JavaScript fix](https://github.com/openai/openai-agents-js/pull/2806).
 
-Two further advisories cover [restricted keys changing other bots’ settings](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-p9v5-x3f5-cv3f) and [read-only keys exposing webhook identifiers](https://github.com/Gainium/main-app-sh/security/advisories/GHSA-mr6x-5vjg-9vcv).
+**OpenAI Guardrails** · Two parsers disagreed about a URL’s destination. OpenAI [credited my report in the fix](https://github.com/openai/openai-guardrails-python/pull/184). Separately, a [test I reported](https://github.com/openai/openai-guardrails-python/issues/168) showed that adding a second check could hide a correct result. [The evaluator now tracks each check separately](https://github.com/openai/openai-guardrails-python/pull/190).
 
 </details>
 
 ## Mathematics
 
-### Can 70 codewords coexist?
+**How many 18-bit words can you choose if each has five ones and every pair differs in at least six places?**  
+I published a [Lean 4 proof of A(18,6,5) = 69](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/tree/main/lean-proof-2027-01-02) after [yaosio’s earlier computational proof](https://github.com/lefttosolve2/open-math-agents/issues/357150). My [build log](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/main/lean-proof-2027-01-02/logs/full-rebuild-2027-01-02.txt) covers all 82 classes. I’m still looking for [an independent rebuild and expert review](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1#issuecomment-8305134002).
 
-I verified [three codes with 69 words each](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/6cce676feeed5dfdbc2700aa84098d166953c10b/audit-2026-12-21/Hamming69.lean) in Lean. Each word has 18 bits and exactly five ones. Within each code, every pair differs in at least six positions.
+[PRSadmin](https://github.com/PRSadmin) [wrote](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1#issuecomment-8225325076) “Thank you for the careful reply, and for taking both remarks.” I later checked [their independent implementation](https://github.com/PRSadmin/a18-6-5-verification) of my earlier search and found an indexing error that ruled out too many cases. [Their correction](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1#issuecomment-8229671811) explains what went wrong.
 
-My [proposed exact value is A(18,6,5) = 69](https://github.com/LucaFrancoAtlas/a18-6-5-beweis). I reduced the search for a 70-word code to **23 types and 65 starting cases**. None of the 65 searches found a solution. [PRSadmin published an independent implementation](https://github.com/PRSadmin/a18-6-5-verification) of the finite checks. The [full argument remains open for review](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/issues/1).
+> “Luca found a bug in the second implementation we published, and it is real.”
 
 <details>
-<summary><strong>Why the three examples are different · Related bounds</strong></summary>
+<summary><strong>Three different 69-word codes and related bounds</strong></summary>
 
-Could these be the same code with the bits rearranged? I used Python to count pairs that differ in exactly six positions. The three counts were **1,253, 1,264 and 1,258**. Rearranging the coordinates preserves that count, so no two of the codes are equivalent under a coordinate permutation.
+I also checked [three different 69-word codes](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/blob/6cce676feeed5dfdbc2700aa84098d166953c10b/audit-2026-12-21/Hamming69.lean) in Lean. Could they be the same code with the bits rearranged? I used Python to count pairs that differ in exactly six positions. The three counts were **1,253, 1,264 and 1,258**. Rearranging the coordinates preserves that count, so no two of the codes are equivalent under a coordinate permutation.
 
 [Review packages for three more proposed bounds](https://github.com/LucaFrancoAtlas/a18-6-5-beweis/tree/main/related-bounds) cover A(19,6,5) ≤ 80, A(21,6,5) ≤ 117 and A(27,8,6) ≤ 133.
 
 </details>
 
-**Google DeepMind · `research open` → `research solved`**  
-I reported [two counterexamples](https://github.com/google-deepmind/formal-conjectures/issues/8191) to a prime-counting conjecture. [WorldianAI’s merged Lean proof](https://github.com/google-deepmind/formal-conjectures/pull/8225) used `n = 14` to [disprove it](https://github.com/google-deepmind/formal-conjectures/pull/8225/files).
+**Google DeepMind · Formal Conjectures**  
+I reported [two counterexamples](https://github.com/google-deepmind/formal-conjectures/issues/8191) to a prime-counting conjecture. [WorldianAI’s merged Lean proof](https://github.com/google-deepmind/formal-conjectures/pull/8225) used `n = 14` to [disprove it](https://github.com/google-deepmind/formal-conjectures/pull/8225/files). The conjecture moved from `research open` to `research solved`.
 
 **Leaps in Bounds** · My two merged submissions cover [a Lean proof of H(50) ≥ 246](https://github.com/daniel-munro/leaps-in-bounds/pull/947) and [exact certificates for four known Heilbronn lower bounds](https://github.com/daniel-munro/leaps-in-bounds/pull/1129).
 
@@ -136,7 +185,9 @@ I reported [two counterexamples](https://github.com/google-deepmind/formal-conje
 
 **Leaps in Bounds** · Claude wrote the proof of the known bound H(50) ≥ 246 within ATLAS (now LLAtlas). Lean checked all **12,423 branches**. [Merged certificate](https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/admissible-tuple/admissible-tuple-50-lower-246.yml). For Heilbronn, Codex reconstructed exact coordinates that attain the four bounds.
 
-**Conway’s 99-graph** · In a hypothetical 99-graph, call two disjoint triangles partners if three edges connect them. I showed that if every triangle in a nonempty group has at least nine partners in that group, the group contains **at least 49 triangles**. [The project merged the argument](https://github.com/1337isnot1337/solved-conjectures/pull/2918). Whether the graph exists remains open.
+**Conway’s 99-graph** · In a hypothetical 99-graph, call two disjoint triangles partners if three edges connect them. I showed that if every triangle in a nonempty group has at least nine partners in that group, the group contains **at least 49 triangles**. [The project merged the argument](https://github.com/1337isnot1337/solved-conjectures/pull/2918). The [contributor list](https://github.com/1337isnot1337/solved-conjectures/blob/de587ca9500da6f9c0a626d14903fad8dc4aea91/docs/CONTRIBUTORS.md#L33) credits the partial result. Whether the graph exists remains open.
+
+**Optimization Problems** · The [project’s table](https://github.com/teorth/optimizationproblems/blob/ff2b17db66513cfab01911092a8382ec22d2f0ff/constants/90a.md#L58) credits my [independent checks](https://github.com/teorth/optimizationproblems/pull/266#issuecomment-7253862052) of a construction with 618,413 families of congruences. I checked the combinatorial construction, a SAT certificate and the final arithmetic. I didn’t verify the Lean proof or its correspondence with the SAT encoding.
 
 **Fair division** · My [EFX draft and checks](https://github.com/LucaFrancoAtlas/efx-few-queries) propose a minimum of **2n − 2 yes/no questions** in one round for n ≥ 4 people and 2n + 1 goods, with at most two goods below each person’s maximum value. The draft has not been peer reviewed.
 
@@ -146,8 +197,6 @@ I reported [two counterexamples](https://github.com/google-deepmind/formal-conje
 
 ## Work with me
 
-**Have a project I could help with?** I can help reproduce a tricky bug, test how an AI tool handles mistakes or check whether a new user can follow your setup guide.
+Have a bug that’s hard to reproduce, an AI workflow that needs testing or a setup guide that could use a fresh pair of eyes? I’m interested in open source projects, small paid pilots and longer-term collaborations.
 
-I’m interested in open-source projects, small paid pilots and longer-term collaborations.
-
-For project ideas, job opportunities or private inquiries, email me using the address in my profile sidebar. You can also [open a public project inquiry](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) without sharing confidential details.
+[Start a project conversation](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) or use the email in my profile if it’s visible to you. Please keep private details out of public issues.
