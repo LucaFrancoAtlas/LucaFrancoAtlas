@@ -5,7 +5,7 @@ I test how AI agents handle retries, crashes and approvals. In mathematics, I lo
 I develop LLAtlas in natural language and direct AI systems to translate my ideas into executable code and run tests. I design the verification methods, challenge the results and decide which findings are ready to submit.
 
 Self-taught · Independent research since September 2026 · Nuremberg region, Germany  
-**Open to work** in AI red teaming, agent testing and conversational AI design, including paid pilots.
+**I’d love to contribute to more projects.** I’m also open to **entry-level roles** in software testing, AI evaluation, technical support or documentation.
 
 [Software](#software) · [Security reports](#security-reports) · [Mathematics](#mathematics) · [Work with me](#work-with-me)
 
@@ -146,6 +146,8 @@ I reported [two counterexamples](https://github.com/google-deepmind/formal-conje
 
 ## Work with me
 
-**What must your agent never do, even on a retry?** I’ll turn that rule into a repeatable test. If it fails, you’ll get a minimal example and a passing control.
+**Have a project I could help with?** I can help reproduce a tricky bug, test how an AI tool handles mistakes or check whether a new user can follow your setup guide.
 
-For jobs or private inquiries, use the email in my profile sidebar. [Start a public inquiry](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) without confidential details.
+I’m interested in open-source projects, small paid pilots and longer-term collaborations.
+
+For project ideas, job opportunities or private inquiries, email me using the address in my profile sidebar. You can also [open a public project inquiry](https://github.com/LucaFrancoAtlas/LucaFrancoAtlas/issues/new?title=Project%20inquiry) without sharing confidential details.
